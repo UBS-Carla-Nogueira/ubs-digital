@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBS Digital – Cuidando da sua saúde</title>
+<meta name="description" content="Educação em saúde da Unidade Básica de Saúde: diabetes, pressão alta, pré-natal, bebês, crianças, saúde da mulher, saúde mental e onde buscar atendimento. Conteúdo educativo, sem cadastro.">
+<meta name="theme-color" content="#0b57a4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b57a4'/%3E%3Cpath d='M32 50s-16-9.6-16-22a9 9 0 0 1 16-5.6A9 9 0 0 1 48 28c0 12.4-16 22-16 22z' fill='%23fff'/%3E%3Cpath d='M29 26h6v5h5v6h-5v5h-6v-5h-5v-6h5z' fill='%23e4572e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: acolhedora e clara, como uma agente comunitária de saúde explicando na sala de espera; frases curtas, sem jargão.
+IDEA: a Caderneta de saúde do SUS — páginas de livreto com abas coloridas por tema, checklists para marcar e quadros de alerta.
+PICTURE: cena ilustrada da UBS do bairro (prédio, árvore, família a caminho) no topo; cada tema tem sua cor e seu ícone.
+COLOUR and TYPE: azul SUS dominante, papel branco, girassol como destaque; vermelho só para alerta. Atkinson Hyperlegible (feita para baixa visão).
+LAYOUT: uma coluna confortável no celular; grades de cartões grandes; barra fixa de emergência 192; ferramentas que funcionam na própria página.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1620);--paper:light-dark(#f3f7fc,#152130);--ink:light-dark(#14202b,#e9eff6);--muted:light-dark(#4a5868,#a8b5c3);
+--line:light-dark(#d5dfea,#2a3a4b);--sus:light-dark(#0b57a4,#82b8f2);--sus-deep:light-dark(#083f78,#b9d8fa);--on-sus:light-dark(#ffffff,#0b1a2a);
+--sun:#f2b705;--danger:light-dark(#b42318,#ff8f85);--danger-bg:light-dark(#fdecea,#3b1714);--warn:light-dark(#7a4f00,#ffd27a);--warn-bg:light-dark(#fff4d6,#33280e);
+--ok:light-dark(#1b7343,#82dca8);--ok-bg:light-dark(#e5f5eb,#10301f);--card:light-dark(#ffffff,#111c28);--shadow:0 1px 2px rgb(10 30 60/.08),0 6px 18px rgb(10 30 60/.07);
+--r:18px;--fs:100%}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.fs1{--fs:112.5%}html.fs2{--fs:125%}html.fs3{--fs:140%}
+html{font-size:var(--fs);scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+html.hc{--bg:#fff;--paper:#fff;--ink:#000;--muted:#000;--line:#000;--card:#fff;--sus:#003a75;--sus-deep:#002a55;--on-sus:#fff;--danger:#8b0000;--danger-bg:#fff;--warn:#000;--warn-bg:#fff;--ok:#004d1f;--ok-bg:#fff;--shadow:none;color-scheme:light}
+html.hc .card,html.hc .tile,html.hc .box,html.hc .sec{border:2px solid #000!important;background:#fff!important}
+html.hc a{text-decoration:underline}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(2rem,6vw,3.1rem)}h2{font-size:clamp(1.45rem,4vw,1.9rem)}h3{font-size:1.2rem}
+p{margin:0 0 .8em}ul{margin:0;padding:0}
+a{color:var(--sus)}
+img,svg{max-width:100%}
+.ico{width:1.4em;height:1.4em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4.5vw,16px)}
+.band{padding:clamp(26px,4vw,56px) 0}
+.skip{position:absolute;left:-999px;top:0;background:var(--sun);color:#000;padding:12px 16px;z-index:99;font-weight:700}
+.skip:focus{left:8px}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px;border-radius:6px}
+/* barra de emergência + topo */
+main:focus{outline:none}
+.sos{background:#b42318;color:#fff;font-weight:700;text-align:center;padding:7px 12px;font-size:.98rem}
+html.hc .sos{background:#8b0000}
+.sos a{color:#fff;white-space:nowrap}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand b{display:block;font-size:1.15rem;line-height:1.1}.brand small{display:block;color:var(--muted);font-size:.82rem;line-height:1.2}
+.logo{width:42px;height:42px;flex:none}
+.tbtn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;min-height:52px;padding:4px 6px;border:0;border-radius:12px;background:transparent;color:var(--sus-deep);font:inherit;font-size:.72rem;font-weight:700;cursor:pointer}
+.tbtn:hover{background:var(--paper)}.tbtn[aria-pressed=true]{background:var(--sus);color:var(--on-sus)}
+.tbtn .ico{width:24px;height:24px}
+.tbtn .aa{font-size:1.15rem;line-height:24px}
+@media(max-width:420px){.brand small{display:none}.tbtn{min-width:46px;font-size:.66rem}}
+/* menu */
+.drawer{position:fixed;inset:0;z-index:50;display:flex;justify-content:flex-end;background:rgb(5 15 30/.45)}
+.drawer[hidden]{display:none}
+.drawer>div{width:min(420px,100%);height:100%;overflow:auto;background:var(--bg);padding:16px 18px 40px;box-shadow:var(--shadow)}
+.drawer h3{margin:18px 0 8px;color:var(--muted);font-size:.95rem}
+.mlist{display:grid;gap:6px;list-style:none}
+.mlist a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;background:var(--paper)}
+.mlist a .ico{color:var(--c,var(--sus))}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 18px;border-radius:14px;border:2px solid var(--sus);background:var(--sus);color:var(--on-sus);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
+.btn.alt{background:transparent;color:var(--sus-deep)}
+.btn.soft{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.btn.red{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn.sm{min-height:44px;padding:6px 14px;font-size:.95rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* home */
+.hero{background:linear-gradient(180deg,var(--paper),var(--bg));border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;padding-block:clamp(20px,4vw,48px)}
+.hero h1{color:var(--sus-deep)}.hero h1 span{display:block;font-size:.5em;color:var(--muted);margin-bottom:.35em;letter-spacing:0}
+.hero p.lead{font-size:1.18rem;max-width:34em}
+.scene{width:100%;height:auto;aspect-ratio:520/380;display:block}
+.search{position:relative;margin-top:14px}
+.search input{width:100%;min-height:56px;padding:12px 16px 12px 50px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1.05rem}
+.search input:focus{border-color:var(--sus);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 60%,transparent)}
+.search .ico{position:absolute;left:16px;top:16px;color:var(--muted)}
+.results{list-style:none;margin-top:8px;display:grid;gap:6px}
+.results a{display:block;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.results small{display:block;color:var(--muted)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:460px;margin:0 auto}}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.tile{position:relative;display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--r);text-decoration:none;color:var(--ink);background:var(--paper);background:color-mix(in srgb,var(--c) 11%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 22%,var(--bg));min-height:108px;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile .bub{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:var(--c);color:#fff;flex:none}
+.tile .bub .ico{width:30px;height:30px}
+.tile b{display:block;font-size:1.15rem;line-height:1.2;margin-bottom:3px}
+.tile small{color:var(--muted);font-size:.95rem;line-height:1.35;display:block}
+.tools .tile{--c:var(--sus)}
+.secthead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.secthead p{color:var(--muted);margin:0}
+/* caixas */
+.box{border-radius:var(--r);padding:18px 20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--warn) 35%,var(--bg));border-radius:var(--r);padding:16px 18px}
+.note .ico{color:var(--warn);margin-top:2px}
+.phones{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));list-style:none}
+.phones li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.phones b{font-size:1.45rem;color:var(--sus-deep);min-width:3.3ch;white-space:nowrap}
+.phones span{line-height:1.25;font-size:.95rem}
+.phones a{text-decoration:none;color:inherit}
+/* página de tema */
+.crumb{font-size:.95rem;margin:14px 0 0;color:var(--muted)}
+.crumb a{color:var(--muted)}
+.thead{background:var(--paper);background:color-mix(in srgb,var(--c) 12%,var(--bg));border-bottom:4px solid var(--c)}
+.thead .wrap{display:flex;gap:18px;align-items:center;padding-block:22px 26px}
+.thead .bub{display:grid;place-items:center;width:78px;height:78px;border-radius:22px;background:var(--c);color:#fff;flex:none}
+.thead .bub .ico{width:44px;height:44px}
+.thead p{font-size:1.12rem;max-width:44em;margin:0}
+@media(max-width:560px){.thead .wrap{flex-direction:column;align-items:flex-start}.thead .bub{width:64px;height:64px}}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.chip{flex:none;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--c,var(--sus));border-color:var(--c,var(--sus));color:#fff}
+.alert{border-radius:var(--r);overflow:hidden;border:2px solid var(--danger);background:var(--danger-bg);margin:18px 0}
+.alert>h2{display:flex;gap:10px;align-items:center;margin:0;padding:14px 18px;background:var(--danger);color:#fff;font-size:1.3rem}
+.alert .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.alert .col{padding:14px 18px 16px}
+.alert .col+.col{border-top:1px solid color-mix(in srgb,var(--danger) 30%,var(--bg))}
+@media(min-width:700px){.alert .col+.col{border-top:0;border-left:1px solid color-mix(in srgb,var(--danger) 30%,var(--bg))}}
+.alert h3{font-size:1.08rem;margin-bottom:8px}
+.alert .col.urg h3{color:var(--danger)}.alert .col.ubs{background:var(--warn-bg)}.alert .col.ubs h3{color:var(--warn)}
+.dots{list-style:none;display:grid;gap:7px}
+.dots li{position:relative;padding-left:24px}
+.dots li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--c,var(--sus))}
+.alert .dots li::before{background:var(--danger)}.alert .col.ubs .dots li::before{background:var(--warn)}
+.secs{display:grid;gap:16px;margin-top:8px}
+.sec{border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px 20px 20px}
+.sec header{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:10px}
+.sec h2{margin:0;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:12px;height:28px;border-radius:6px;background:var(--c);flex:none}
+.ticks{list-style:none;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks li .ico{color:var(--c);width:1.3em;height:1.3em;margin-top:.15em}
+.tip{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--paper);background:color-mix(in srgb,var(--c) 9%,var(--bg));font-size:.98rem}
+.ibtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--sus-deep);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;flex:none}
+.refs{list-style:none;display:grid;gap:8px;font-size:.95rem}
+.refs li{padding-left:28px;position:relative}
+.refs li .ico{position:absolute;left:0;top:2px;width:20px;height:20px;color:var(--muted)}
+.refs a{overflow-wrap:anywhere}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+/* quiz */
+.quiz{border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);padding:20px}
+.quiz .prog{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:.95rem;margin-bottom:8px}
+.quiz .bar{height:8px;border-radius:9px;background:var(--paper);overflow:hidden;margin-bottom:16px}
+.quiz .bar i{display:block;height:100%;background:var(--c,var(--sus));transition:width .3s}
+.quiz .q{font-size:1.3rem;font-weight:700;line-height:1.3;margin-bottom:16px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mv button{min-height:64px;border-radius:16px;font:inherit;font-weight:700;font-size:1.15rem;cursor:pointer;border:3px solid;display:flex;align-items:center;justify-content:center;gap:8px}
+.mv .m{border-color:#c2334d;color:#a3233b;background:#fdeef0}.mv .v{border-color:#1b7343;color:#145c35;background:#e6f5ec}
+html.hc .mv .m,html.hc .mv .v{background:#fff;color:#000;border-color:#000}
+.fb{margin-top:14px;padding:14px 16px;border-radius:14px}
+.fb.ok{background:var(--ok-bg);border:2px solid var(--ok)}.fb.no{background:var(--danger-bg);border:2px solid var(--danger)}
+.fb b{display:block;font-size:1.1rem;margin-bottom:4px}
+.score{text-align:center;padding:10px}
+.score b{display:block;font-size:clamp(2.4rem,9vw,3.4rem);color:var(--sus-deep);line-height:1.1}
+/* checklist */
+.check{border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);padding:18px 20px}
+.check h3{display:flex;align-items:center;gap:8px}
+.check .count{color:var(--muted);font-weight:700;font-size:.95rem;margin-bottom:10px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-radius:12px;cursor:pointer}
+.check label:hover{background:var(--paper)}
+.check input{width:28px;height:28px;flex:none;accent-color:var(--c,var(--sus));margin:0}
+.check input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+/* formulários */
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field>label,.field>.lbl{font-weight:700}
+.field small{color:var(--muted)}
+input[type=text],input[type=date],input[type=time],input[type=number],input[type=url],select,textarea{width:100%;min-height:52px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1rem}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--sus);outline:3px solid color-mix(in srgb,var(--sun) 70%,transparent);outline-offset:1px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.seg input:checked+span{background:var(--sus);border-color:var(--sus);color:var(--on-sus)}
+.seg input:focus-visible+span{outline:4px solid var(--sun);outline-offset:2px}
+.faces span{font-size:1rem;min-width:60px;justify-content:center;flex-direction:column;gap:0;line-height:1.1}
+.faces span{gap:4px;min-width:84px;padding:8px 10px;font-size:.9rem}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:8px;padding:0;font-size:1.05rem}
+/* gestação */
+.big{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:700;line-height:1.05;color:var(--c,var(--sus-deep))}
+.result{border-radius:var(--r);padding:20px;background:var(--paper);background:color-mix(in srgb,var(--c) 10%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 35%,var(--bg))}
+.result .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:14px}
+.result .kv div{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.result .kv small{display:block;color:var(--muted);font-weight:700}
+.result .kv b{font-size:1.25rem}
+.track{position:relative;height:22px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin:22px 0 30px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:var(--c)}
+.track span{position:absolute;top:26px;font-size:.8rem;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.track em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.35}
+.timeline{list-style:none;display:grid;gap:0;margin-top:8px}
+.timeline li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.timeline .when{font-weight:700;color:var(--c,var(--sus-deep));line-height:1.25}
+.timeline .when small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+.timeline b{display:block}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tag.now{background:var(--sun);color:#000}.tag.next{background:var(--paper);border:1px solid var(--line);color:var(--muted)}.tag.past{background:var(--ok-bg);color:var(--ok)}
+@media(max-width:480px){.timeline li{grid-template-columns:1fr;gap:4px}}
+/* marcos */
+.mcards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.mcard{border-radius:16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.mcard .bub{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--c);flex:none}
+.mcard small{display:block;color:var(--muted);font-weight:700;font-size:.82rem}
+/* remédios */
+.day{list-style:none;display:grid;gap:10px}
+.dose{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--pc,#0b57a4)}
+.dose .hr{font-size:1.45rem;font-weight:700;white-space:nowrap}
+.dose b{display:block;font-size:1.1rem}.dose small{color:var(--muted);display:block}
+.dose .tomei{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;cursor:pointer}
+.dose .tomei input{width:30px;height:30px;accent-color:var(--ok)}
+.dose.feito{opacity:.6}
+.per{margin:16px 0 6px;color:var(--muted);font-size:1rem}
+.meds{list-style:none;display:grid;gap:8px}
+.meds li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches label{position:relative}.swatches input{position:absolute;opacity:0}
+.swatches span{display:block;width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.swatches input:checked+span{box-shadow:0 0 0 4px var(--ink)}
+.times{display:grid;gap:8px}
+.times .row input{flex:1}
+table.grade{width:100%;border-collapse:collapse;font-size:.95rem}
+.grade th,.grade td{border:1px solid var(--line);padding:8px;text-align:left}
+.grade td.box2{width:9%}
+.scroll{overflow-x:auto}
+/* respiração */
+.breath{display:grid;place-items:center;gap:14px;padding:18px;border-radius:var(--r);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 60%),var(--c);transform:scale(.6);opacity:.9}
+.orb.in{transition:transform 4s ease-in-out;transform:scale(1)}.orb.out{transition:transform 6s ease-in-out;transform:scale(.6)}
+.breath b{font-size:1.4rem}
+/* serviços */
+.svc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.svc .card{border-radius:var(--r);padding:18px 20px;border:2px solid var(--sc);background:var(--card)}
+.svc .card h3{display:flex;align-items:center;gap:10px;font-size:1.35rem;color:var(--sc)}
+.svc .card .sub{font-weight:700;margin-bottom:8px}
+.pick{list-style:none;display:grid;gap:8px}
+.pick button{width:100%;text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pick .ans{margin-top:6px;padding:12px 16px;border-radius:14px;font-weight:400}
+.samu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;list-style:none}
+.samu li{border-radius:16px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.samu b{display:block;font-size:2.2rem;line-height:1;color:var(--danger)}
+/* rodapé */
+footer{margin-top:40px;background:var(--sus-deep);color:#fff}
+footer{color:light-dark(#fff,#0b1a2a)}
+footer .wrap{padding-block:30px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+footer a{color:inherit}
+footer p{font-size:.95rem}
+.reader{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;align-items:center;padding:8px 10px 8px 16px;border-radius:999px;background:var(--sus-deep);color:var(--on-sus);box-shadow:var(--shadow);max-width:calc(100% - 20px)}
+.reader[hidden]{display:none}
+.reader button{min-height:44px;min-width:44px;border-radius:999px;border:0;background:var(--on-sus);color:var(--sus-deep);font:inherit;font-weight:700;padding:0 12px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:min(92vw,520px);font-weight:700;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgb(5 15 30/.5);padding:16px}
+.modal[hidden]{display:none}
+.modal>div{background:var(--bg);border-radius:var(--r);padding:22px;max-width:460px;width:100%;box-shadow:var(--shadow)}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:.92rem}
+.bars i{display:block;height:14px;border-radius:7px;background:var(--sus)}
+.bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.poster{max-width:720px;margin:0 auto;text-align:center;border:3px solid var(--sus);border-radius:28px;padding:30px 24px;background:var(--card)}
+.poster h1{color:var(--sus-deep)}
+#qr{display:grid;place-items:center;margin:18px auto;min-height:260px}
+#qr img,#qr canvas{width:260px;height:260px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.hide,[hidden]{display:none!important}
+.printonly{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  @page{margin:14mm}
+  html{font-size:90%}
+  body{background:#fff;color:#000}
+  .no-print,.sos,.top,footer,.drawer,.reader,.toast,.actions,.chips,.ibtn,.quiz,.btn,.search{display:none!important}
+  .printonly{display:block!important}
+  .sec,.box,.check,.result,.alert,.card,.mcard,.dose{box-shadow:none!important;break-inside:avoid}
+  .thead{background:#fff!important;border-bottom:3px solid #000}
+  .thead .bub,.tile .bub{background:#000!important}
+  a{color:#000;text-decoration:none}
+  .refs a::after{content:" (" attr(href) ")";font-size:.85em}
+  .band{padding:10px 0}
+  .grid,.two{display:block}
+  .check input{appearance:none;-webkit-appearance:none;border:2px solid #000;border-radius:4px;width:20px;height:20px}
+  .check input:checked+span{text-decoration:none;color:#000}
+  .poster{border:3px solid #000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo" data-skip>Pular para o conteúdo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+<symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M3 12.5h4.5l1.6-2.6 2.4 4.8 1.8-2.2H21"/></symbol>
+<symbol id="i-gestante" viewBox="0 0 24 24"><circle cx="10.5" cy="4.3" r="2.1"/><path d="M9.6 8.2C8 9.3 7.6 11.6 8.3 13.6l.9 2.6V21"/><path d="M11.4 8.1c3 .4 5.4 2.6 5.4 5.3 0 2.4-2 3.6-4.8 3.6V21"/></symbol>
+<symbol id="i-bebe" viewBox="0 0 24 24"><circle cx="12" cy="12.5" r="7.5"/><path d="M9.3 11.6h.01M14.7 11.6h.01"/><path d="M9.8 15a3.2 3.2 0 0 0 4.4 0"/><path d="M12 5c-.3-1.3.6-2.2 1.9-2"/></symbol>
+<symbol id="i-crianca" viewBox="0 0 24 24"><circle cx="9" cy="4.8" r="2.2"/><path d="M9 8v6M9 10.2 5.8 12.4M9 10.2l3.4 1.6M9 14l-2.2 6.2M9 14l2.2 6.2"/><circle cx="17.8" cy="17.6" r="2.7"/></symbol>
+<symbol id="i-mulher" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.2"/><path d="M12 14.2V21M8.8 18h6.4"/></symbol>
+<symbol id="i-mente" viewBox="0 0 24 24"><path d="M14 21v-3h1.8a2 2 0 0 0 2-2v-2.2l2-.8-1.9-3.2A7.2 7.2 0 0 0 4.6 10.6c0 2.5 1.3 4.5 3.2 5.7V21"/><path d="M9.5 12c0-2.2 1.6-3.8 3.8-3.8 0 2.2-1.6 3.8-3.8 3.8z"/></symbol>
+<symbol id="i-local" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.4a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/></symbol>
+<symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+<symbol id="i-remedio" viewBox="0 0 24 24"><path d="M10.6 20.4a4.9 4.9 0 0 1-7-7l6-6a4.9 4.9 0 0 1 7 7z"/><path d="M6.6 10.6l6.8 6.8"/><circle cx="18.5" cy="18.5" r="3"/><path d="M18.5 17v1.6l1 .7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="3.5"/><path d="M8 12.4l2.7 2.7L16.2 9.4"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.4"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M4 4.5h16v11.5H9.5L4 20.5z"/><path d="M10 8.6a2.1 2.1 0 1 1 2.8 2c-.6.2-.8.6-.8 1.2M12 13.8h.01"/></symbol>
+<symbol id="i-passos" viewBox="0 0 24 24"><path d="M7.2 15.5c-1.8 0-3-1.8-3-4.6S5.4 5.6 7.4 5.6s3 2.4 3 5.2-1.4 4.7-3.2 4.7zM5.8 18.3h2.8"/><path d="M16.8 11.5c-1.8 0-3-1.8-3-4.6s1.2-5.3 3.2-5.3 3 2.4 3 5.2-1.4 4.7-3.2 4.7zM15.4 14.3h2.8"/></symbol>
+<symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 3.4l2.7 5.4 5.9.9-4.3 4.2 1 5.9L12 17l-5.3 2.8 1-5.9-4.3-4.2 5.9-.9z"/></symbol>
+<symbol id="i-impressora" viewBox="0 0 24 24"><path d="M7 9V3.8h10V9"/><rect x="3.5" y="9" width="17" height="7.6" rx="2"/><path d="M7 13.5h10v6.7H7z"/></symbol>
+<symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9.3h3.6L12 5.8v12.4l-4.4-3.5H4z"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a7.8 7.8 0 0 1 0 11.2"/></symbol>
+<symbol id="i-pare" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-fechar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.6 21.4 20H2.6z"/><path d="M12 10v4.6M12 17.4h.01"/></symbol>
+<symbol id="i-telefone" viewBox="0 0 24 24"><path d="M5 3.8h3.8l1.9 4.8-2.4 1.5a11 11 0 0 0 5.6 5.6l1.5-2.4 4.8 1.9V19a1.2 1.2 0 0 1-1.2 1.2A16.2 16.2 0 0 1 3.8 5a1.2 1.2 0 0 1 1.2-1.2z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.8h.01"/></symbol>
+<symbol id="i-busca" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20 20"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="6.2" height="6.2" rx="1"/><rect x="14" y="3.8" width="6.2" height="6.2" rx="1"/><rect x="3.8" y="14" width="6.2" height="6.2" rx="1"/><path d="M14 14h2.4v2.4H14zM17.8 17.8h2.4v2.4h-2.4zM14 19.6h2.4M19.6 14v2"/></symbol>
+<symbol id="i-seta" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-contraste" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2a8.6 8.6 0 0 0 0-17.2z" fill="currentColor"/></symbol>
+<symbol id="i-ambulancia" viewBox="0 0 24 24"><path d="M2.8 16.5V7.5h10.7v9M13.5 10.5h4l3.2 3.4v2.6h-7.2"/><circle cx="7" cy="17.2" r="1.9"/><circle cx="17.4" cy="17.2" r="1.9"/><path d="M8.2 9.6v4.2M6.1 11.7h4.2"/></symbol>
+<symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.8 11 12 4.4l8.2 6.6V20H3.8z"/><path d="M12 10.6v6M9 13.6h6"/></symbol>
+<symbol id="i-hospital" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="15.8" rx="1.8"/><path d="M12 7.8v6M9 10.8h6M9.4 20.3V17h5.2v3.3"/></symbol>
+<symbol id="i-respirar" viewBox="0 0 24 24"><path d="M3.5 9.5c2.8 0 2.8-2.8 5.6-2.8s2.8 2.8 5.6 2.8 2.8-2.8 5.8-2.8M3.5 15c2.8 0 2.8-2.8 5.6-2.8s2.8 2.8 5.6 2.8 2.8-2.8 5.8-2.8"/></symbol>
+<symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-lixo" viewBox="0 0 24 24"><path d="M4.8 7h14.4M9.8 7V4.4h4.4V7M6.8 7l1 13.2h8.4l1-13.2"/></symbol>
+<symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4.2L19.4 8.8 15.2 4.6 4 15.8z"/></symbol>
+<symbol id="i-livro" viewBox="0 0 24 24"><path d="M5 4.4h9.2a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9.2"/></symbol>
+<symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8.2" y="8.2" width="11" height="12" rx="2"/><path d="M5 15.2V5.2a1.2 1.2 0 0 1 1.2-1.2h9"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.2l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M3.4 19.4a5.6 5.6 0 0 1 11.2 0"/><circle cx="17.2" cy="9" r="2.4"/><path d="M15.7 14.2a4.5 4.5 0 0 1 5.3 4.4"/></symbol>
+<symbol id="i-maos" viewBox="0 0 24 24"><path d="M7 11V5.8a1.4 1.4 0 0 1 2.8 0V10M9.8 9.6V4.4a1.4 1.4 0 0 1 2.8 0V10M12.6 10V5.4a1.4 1.4 0 0 1 2.8 0V12M15.4 10.8a1.4 1.4 0 0 1 2.8 0v3.4A6.2 6.2 0 0 1 12 20.4a6.2 6.2 0 0 1-5.4-3.2L4.4 13a1.5 1.5 0 0 1 2.6-1.4"/></symbol>
+<symbol id="i-fala" viewBox="0 0 24 24"><path d="M4 5h16v10.5h-8.5L7 19.5v-4H4z"/><path d="M8 9.2h8M8 12h5"/></symbol>
+</defs>
+</svg>
+<div class="sos no-print" role="note">Emergência: <a href="tel:192">SAMU 192</a> · Bombeiros <a href="tel:193">193</a></div>
+<header class="top no-print">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="UBS Digital, página inicial">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b57a4"/><path d="M32 50s-16-9.6-16-22a9 9 0 0 1 16-5.6A9 9 0 0 1 48 28c0 12.4-16 22-16 22z" fill="#fff"/><path d="M29 26h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#e4572e"/></svg>
+      <span><b>UBS Digital</b><small>Cuidando da sua saúde</small></span>
+    </a>
+    <button class="tbtn" id="bOuvir" type="button" aria-label="Ouvir esta página em voz alta"><svg class="ico"><use href="#i-som"/></svg>Ouvir</button>
+    <button class="tbtn" id="bFonte" type="button" aria-label="Aumentar o tamanho da letra"><span class="aa" aria-hidden="true">A+</span>Letra</button>
+    <button class="tbtn" id="bContraste" type="button" aria-pressed="false" aria-label="Alto contraste"><svg class="ico"><use href="#i-contraste"/></svg>Contraste</button>
+    <button class="tbtn" id="bMenu" type="button" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#i-menu"/></svg>Menu</button>
+  </div>
+</header>
+<nav id="menu" class="drawer no-print" hidden aria-label="Menu principal">
+  <div>
+    <div class="row" style="justify-content:space-between"><b style="font-size:1.2rem">Menu</b><button class="btn soft sm" type="button" id="bFechaMenu"><svg class="ico"><use href="#i-fechar"/></svg>Fechar</button></div>
+    <div id="menuLista"></div>
+  </div>
+</nav>
+<main id="conteudo" tabindex="-1"></main>
+<div class="reader no-print" id="leitor" hidden>
+  <span id="leitorTxt">Lendo em voz alta…</span>
+  <button type="button" id="lPausa" aria-label="Pausar leitura">Pausar</button>
+  <button type="button" id="lVel" aria-label="Mudar a velocidade da leitura">Normal</button>
+  <button type="button" id="lPara" aria-label="Parar leitura"><svg class="ico"><use href="#i-pare"/></svg></button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal no-print" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalT"><div><h3 id="modalT"></h3><p id="modalP"></p><div class="row" style="justify-content:flex-end"><button class="btn soft" type="button" id="modalNao">Cancelar</button><button class="btn red" type="button" id="modalSim">Confirmar</button></div></div></div>
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="font-size:1.15rem">UBS Digital – Cuidando da sua saúde</b>
+      <p style="margin-top:8px">Conteúdo educativo. <b>Não substitui a consulta</b> com a equipe de saúde. Não fazemos diagnóstico nem indicamos tratamento individual.</p>
+    </div>
+    <div>
+      <b>Privacidade</b>
+      <p style="margin-top:8px">Este site não pede cadastro e não coleta dados pessoais. O que você anota (como horários de remédios) fica guardado só no seu aparelho.</p>
+    </div>
+    <div>
+      <b>Saiba mais</b>
+      <p style="margin-top:8px"><a href="#sobre">Sobre o projeto e referências</a><br><a href="#materiais">Materiais para imprimir</a><br><a href="#avaliacao">Avalie o site</a><br><a href="#equipe">Área da equipe da UBS</a></p>
+      <p id="rodapeRev"></p>
+    </div>
+  </div>
+</footer>
+<script>
+/* =====================================================================
+   UBS Digital – CONFIGURAÇÃO DA UNIDADE
+   Preencha os campos abaixo com os dados da sua UBS. Campos vazios
+   simplesmente não aparecem no site. Não coloque dados de pacientes.
+   ===================================================================== */
+const CONFIG = {
+  nomeUBS: "",              // ex.: "UBS Jardim das Flores"
+  endereco: "",             // ex.: "Rua das Acácias, 120 – Centro"
+  horario: "",              // ex.: "Segunda a sexta, das 7h às 19h"
+  telefone: "",             // ex.: "(11) 3333-4444"
+  whatsapp: "",             // ex.: "(11) 99999-0000" (se a unidade tiver)
+  upaReferencia: "",        // ex.: "UPA 24h Vila Nova – Av. Brasil, 500"
+  maternidadeReferencia: "",// ex.: "Hospital e Maternidade Municipal – Rua X, 10"
+  capsReferencia: "",       // ex.: "CAPS II Centro – Rua Y, 45"
+  siteURL: "",              // endereço público do site (usado no cartaz com QR Code)
+  formularioGoogle: "",     // link pré-preenchido do Google Forms (veja o guia README.md)
+  autoria: "Projeto de intervenção do internato de Medicina – Atenção Primária à Saúde",
+  revisao: "novembro de 2026" // atualize ao revisar o conteúdo (recomendado: 1 vez por ano)
+};
+
+/* =====================================================================
+   CONTEÚDO EDUCATIVO
+   Cada tema tem: seções (listas curtas), sinais de alerta, checklist,
+   mitos e verdades (v: true = verdade, false = mito) e referências.
+   ===================================================================== */
+const TEMAS = [
+{
+  id: "diabetes", nome: "Diabetes", cor: "#5b4bc4", icone: "i-gota",
+  curto: "Alimentação, remédios, insulina, hipoglicemia e cuidado com os pés",
+  resumo: "Diabetes é quando o açúcar (glicose) do sangue fica alto. Com cuidados diários e acompanhamento na UBS, dá para viver bem e evitar complicações.",
+  secoes: [
+    { t: "Entenda o diabetes", itens: [
+      "A glicose vem dos alimentos e dá energia ao corpo. A insulina é o hormônio que ajuda a glicose a entrar nas células.",
+      "No diabetes, o corpo não produz insulina suficiente ou não consegue usá-la bem. Por isso a glicose fica alta.",
+      "No começo, muitas vezes não dá sintomas. Por isso o acompanhamento é importante mesmo quando você se sente bem.",
+      "Glicose alta por muito tempo pode prejudicar olhos, rins, nervos, coração e pés. O cuidado diário evita isso."
+    ]},
+    { t: "Alimentação", itens: [
+      "Faça as refeições em horários regulares e evite ficar muitas horas sem comer.",
+      "Monte o prato: metade com verduras e legumes; um quarto com arroz, mandioca, batata ou macarrão (de preferência integrais); um quarto com feijão, ovo, frango, peixe ou carne.",
+      "Prefira a fruta inteira ao suco. Coma frutas em porções, espalhadas ao longo do dia.",
+      "Evite refrigerante, suco de caixinha, doces, bolacha recheada e outros ultraprocessados.",
+      "Feijão, verduras, legumes e alimentos integrais têm fibras, que ajudam a controlar a glicose.",
+      "Bebida alcoólica pode baixar demais a glicose. Evite ou converse com a equipe."
+    ], dica: "Comida de verdade, feita em casa, é a melhor escolha. O Guia Alimentar do Ministério da Saúde vale para quem tem diabetes também." },
+    { t: "Atividade física", itens: [
+      "Movimente-se: o ideal é somar pelo menos 150 minutos por semana (por exemplo, 30 minutos em 5 dias).",
+      "Caminhada, dança, bicicleta, hidroginástica: escolha algo de que você goste.",
+      "Comece devagar e aumente aos poucos. Antes de começar, converse com a equipe se tiver dor no peito, doença do coração ou feridas nos pés.",
+      "Quem usa insulina ou alguns comprimidos deve levar uma bala ou um lanche: a glicose pode baixar durante ou depois do exercício.",
+      "Use tênis confortável e meias. Depois da atividade, olhe os pés.",
+      "Evite ficar sentado muito tempo seguido: levante e se movimente um pouco a cada meia hora."
+    ]},
+    { t: "Uso correto dos remédios", itens: [
+      "Tome exatamente como foi receitado: a dose, o horário e o jeito (em jejum, antes, durante ou depois da comida).",
+      "Não pare, não aumente e não diminua o remédio por conta própria, mesmo que a glicose esteja boa.",
+      "Esqueceu uma dose? Não tome dose dobrada. Pergunte na UBS o que fazer com o seu remédio.",
+      "Leve todos os seus remédios (ou as receitas) em todas as consultas.",
+      "Remédios para diabetes são gratuitos na farmácia da UBS e no programa Farmácia Popular, com receita.",
+      "Use o organizador de horários deste site para não esquecer nenhuma dose."
+    ], link: { rota: "remedios", txt: "Abrir o organizador de remédios" } },
+    { t: "Insulina: como aplicar", itens: [
+      "Lave as mãos. Confira se é a insulina certa e a dose que foi receitada.",
+      "A insulina NPH é leitosa e precisa ser misturada: role o frasco ou a caneta entre as palmas das mãos e vire devagar, cerca de 20 vezes. Não sacuda.",
+      "Locais de aplicação: barriga (longe do umbigo), parte de trás do braço, frente e lado da coxa e parte de cima do bumbum.",
+      "Mude o ponto de aplicação toda vez, um pouco afastado do anterior. Aplicar sempre no mesmo lugar forma caroços e a insulina funciona pior.",
+      "Com caneta, depois de apertar o botão, conte 10 segundos antes de tirar a agulha.",
+      "O ideal é usar agulha nova a cada aplicação. Siga a orientação da sua equipe.",
+      "Agulhas, seringas e lancetas usadas vão em um recipiente rígido e fechado (como uma garrafa plástica grossa). Leve à UBS. Nunca jogue no lixo comum."
+    ], dica: "Peça para a equipe de enfermagem acompanhar uma aplicação sua. É a melhor forma de tirar dúvidas." },
+    { t: "Insulina: como guardar", itens: [
+      "Insulina fechada (ainda não usada): na geladeira, entre 2 °C e 8 °C, nas prateleiras de baixo ou na gaveta de verduras.",
+      "Nunca guarde no congelador nem na porta da geladeira. Insulina que congelou não pode mais ser usada.",
+      "Insulina em uso (aberta) pode ficar fora da geladeira, em temperatura ambiente de até 30 °C, longe do sol e do calor, por cerca de 4 semanas. Confira na bula o prazo da sua.",
+      "Caneta reutilizável em uso fica fora da geladeira.",
+      "Anote no frasco ou na caneta o dia em que abriu.",
+      "Não use se a insulina mudou de cor ou tem grumos ou cristais.",
+      "Em viagem, leve na bolsa de mão, de preferência em bolsa térmica. Não deixe no carro ao sol e não encoste gelo direto na insulina."
+    ]},
+    { t: "Hipoglicemia (açúcar baixo)", itens: [
+      "É quando a glicose fica abaixo de 70 mg/dL. Acontece mais com quem usa insulina ou alguns comprimidos.",
+      "Sinais: tremor, suor frio, coração acelerado, fome, tontura, fraqueza, confusão, visão embaçada, irritação.",
+      "O que fazer (regra dos 15): se puder, meça a glicose. Coma ou beba 15 gramas de açúcar rápido: 1 colher de sopa de açúcar dissolvida em água, ou meio copo (150 ml) de suco de laranja ou de refrigerante comum (não diet).",
+      "Espere 15 minutos e meça de novo. Se continuar abaixo de 70, repita.",
+      "Quando melhorar, faça um lanche ou a próxima refeição.",
+      "Se a pessoa estiver desmaiada ou não conseguir engolir: não dê nada pela boca e ligue 192.",
+      "Conte à equipe sempre que tiver hipoglicemia: pode ser preciso ajustar o tratamento. Ande sempre com balas ou sachês de açúcar."
+    ]},
+    { t: "Prevenção do pé diabético", itens: [
+      "O diabetes pode diminuir a sensibilidade e a circulação nos pés. Um machucado pequeno pode virar uma ferida grave sem doer.",
+      "Olhe seus pés todos os dias, inclusive a sola e entre os dedos. Use um espelho ou peça ajuda.",
+      "Lave com água morna (teste a temperatura com o cotovelo, não com o pé). Seque bem, principalmente entre os dedos.",
+      "Passe creme hidratante, mas não entre os dedos.",
+      "Corte as unhas retas, sem arredondar os cantos. Não tire cutícula, não corte calos e não use calicidas.",
+      "Nunca ande descalço, nem dentro de casa. Antes de calçar, olhe e sacuda o sapato por dentro.",
+      "Use sapato fechado e confortável e meias sem costuras grossas. Não use bolsa de água quente nos pés.",
+      "Peça para examinarem seus pés na UBS pelo menos uma vez por ano."
+    ]}
+  ],
+  alerta: {
+    urg: [
+      "Desmaio, confusão ou convulsão (pode ser hipoglicemia grave): ligue 192.",
+      "Hipoglicemia que não melhora depois de duas tentativas da regra dos 15.",
+      "Muita sede, urinar muito, vômitos, dor na barriga, respiração rápida ou hálito com cheiro de fruta (glicose muito alta).",
+      "Ferida no pé com vermelhidão que se espalha, pus, mau cheiro, pele escura ou febre.",
+      "Dor no peito, falta de ar, fraqueza de um lado do corpo ou fala enrolada."
+    ],
+    ubs: [
+      "Glicose acima da meta combinada com a equipe em várias medidas.",
+      "Hipoglicemias que se repetem.",
+      "Qualquer ferida, bolha, calo, unha encravada ou mudança de cor no pé.",
+      "Formigamento, dormência ou queimação nos pés.",
+      "Visão embaçada que apareceu agora."
+    ]
+  },
+  checklists: [
+    { id: "pes", t: "Cuidado diário dos pés", itens: [
+      "Olhei meus pés todos os dias (sola e entre os dedos)",
+      "Lavei com água morna e sequei bem entre os dedos",
+      "Hidratei a pele, sem passar entre os dedos",
+      "Olhei e sacudi o sapato antes de calçar",
+      "Usei meias limpas, sem costura apertando",
+      "Não andei descalço",
+      "Avisei a equipe se vi algum machucado"
+    ]}
+  ],
+  quiz: [
+    { q: "Quem tem diabetes não pode comer nenhuma fruta.", v: false, e: "Frutas fazem bem e podem fazer parte da alimentação. Prefira a fruta inteira ao suco e distribua as porções ao longo do dia." },
+    { q: "Se a glicose ficou normal, posso parar o remédio por conta própria.", v: false, e: "A glicose está boa justamente porque o tratamento está funcionando. Qualquer mudança deve ser feita com a equipe de saúde." },
+    { q: "Insulina fechada deve ficar na geladeira, mas nunca no congelador.", v: true, e: "Fechada, fica entre 2 °C e 8 °C. Se congelar, perde o efeito e não deve ser usada." },
+    { q: "Caminhar regularmente ajuda a controlar a glicose.", v: true, e: "A atividade física ajuda o corpo a usar melhor a insulina. O ideal é somar 150 minutos por semana." },
+    { q: "Começar a usar insulina significa que o caso não tem mais jeito.", v: false, e: "Insulina é só mais uma forma de tratamento. Muitas pessoas precisam dela em algum momento, e ela protege o corpo." },
+    { q: "Uma ferida no pé de quem tem diabetes pode não doer, mesmo sendo grave.", v: true, e: "O diabetes pode diminuir a sensibilidade dos pés. Por isso é preciso olhar os pés todos os dias." }
+  ],
+  refs: [
+    { t: "Sociedade Brasileira de Diabetes. Diretriz da SBD – edição 2026.", u: "https://diretriz.diabetes.org.br/" },
+    { t: "Sociedade Brasileira de Diabetes. Diretriz: Técnicas de aplicação de insulina.", u: "https://diretriz.diabetes.org.br/tecnicas-de-aplicacao-de-insulina/" },
+    { t: "Ministério da Saúde. Diabetes (diabetes mellitus) – Saúde de A a Z.", u: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/diabetes" },
+    { t: "Ministério da Saúde. Guia Alimentar para a População Brasileira. 2ª ed., 2014.", u: "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf" }
+  ]
+},
+{
+  id: "hipertensao", nome: "Pressão alta", cor: "#c2334d", icone: "i-coracao",
+  curto: "Controle da pressão, sal, remédios, como medir em casa e sinais de alerta",
+  resumo: "Pressão alta (hipertensão) quase nunca dá sintomas, mas pode causar infarto, AVC (derrame) e problemas nos rins. A boa notícia: ela tem controle.",
+  secoes: [
+    { t: "Entenda os números", itens: [
+      "A pressão tem dois números. “12 por 8” é o mesmo que 120/80 mmHg.",
+      "Pela Diretriz Brasileira de Hipertensão de 2025: abaixo de 120/80 é normal; de 120/80 até 139/89 é pré-hipertensão, hora de mudar hábitos; 140/90 ou mais, confirmado em outras medidas, é hipertensão.",
+      "Uma medida alta sozinha não fecha o diagnóstico. Quem confirma é a equipe de saúde.",
+      "Para a maioria das pessoas em tratamento, a meta é ficar abaixo de 130/80. A equipe vai dizer qual é a sua meta."
+    ]},
+    { t: "Hábitos que controlam a pressão", itens: [
+      "Movimente-se pelo menos 150 minutos por semana, como caminhadas de 30 minutos em 5 dias.",
+      "Mantenha um peso saudável. Diminuir a barriga já ajuda a baixar a pressão.",
+      "Pare de fumar. Pergunte na UBS sobre o apoio gratuito para deixar o cigarro.",
+      "Evite bebida alcoólica.",
+      "Durma bem e reserve um tempo para descansar e cuidar do estresse."
+    ]},
+    { t: "Alimentação e sal", itens: [
+      "Use no máximo 5 gramas de sal por dia, o que dá cerca de 1 colher de chá rasa para o dia inteiro, somando todas as refeições.",
+      "Tire o saleiro da mesa. Tempere com alho, cebola, limão, cheiro-verde, ervas e especiarias.",
+      "Evite salsicha, presunto, mortadela, linguiça, enlatados, caldo e tempero pronto, macarrão instantâneo, salgadinhos e fast-food.",
+      "Olhe o rótulo: a lupa preta escrita “ALTO EM SÓDIO” mostra que o alimento tem sal demais.",
+      "Sal grosso, sal rosa e sal marinho também têm sódio e contam do mesmo jeito.",
+      "Coma mais frutas, verduras, legumes, feijão e comida feita em casa."
+    ]},
+    { t: "Tratamento: tomar todo dia", itens: [
+      "O remédio controla a pressão, mas não cura. Na maioria das vezes, o uso é contínuo.",
+      "Tome todo dia, no horário combinado, mesmo quando a pressão estiver boa e você se sentir bem.",
+      "Não pare por conta própria. Se o remédio causar algo incômodo (tosse, inchaço, tontura), converse com a equipe: existem outras opções.",
+      "Não deixe o remédio acabar. Renove a receita antes. Os remédios são gratuitos na UBS e no Farmácia Popular.",
+      "Chás e receitas caseiras não substituem o tratamento."
+    ], link: { rota: "remedios", txt: "Abrir o organizador de remédios" } },
+    { t: "Como medir a pressão em casa", itens: [
+      "Use aparelho automático de braço, de marca validada. O de pulso é menos indicado.",
+      "Antes: fique 5 minutos sentado, descansando. Esvazie a bexiga. Nada de café, cigarro, álcool ou exercício nos 30 minutos anteriores.",
+      "Sente com as costas apoiadas, pernas descruzadas e pés no chão.",
+      "Braço sem roupa, apoiado na mesa na altura do coração, com a palma da mão para cima. A braçadeira fica 2 a 3 dedos acima da dobra do cotovelo.",
+      "Fique em silêncio durante a medida.",
+      "Faça duas medidas, com 1 minuto entre elas, e anote as duas com data e hora. Siga os dias e horários que a equipe pedir.",
+      "Leve as anotações nas consultas. Não mude o remédio por causa de uma medida."
+    ], link: { rota: "diario-pressao", txt: "Imprimir tabela para anotar a pressão" } }
+  ],
+  alerta: {
+    urg: [
+      "Dor, aperto ou queimação forte no peito.",
+      "Falta de ar forte.",
+      "Boca torta, fraqueza ou dormência de um lado do corpo, fala enrolada ou perda de visão de repente (sinais de AVC): ligue 192 na hora.",
+      "Dor de cabeça muito forte e repentina, diferente das outras vezes.",
+      "Confusão ou desmaio.",
+      "Pressão de 18 por 11 (180/110) ou mais junto com qualquer um desses sintomas."
+    ],
+    ubs: [
+      "Pressão de 18 por 11 ou mais, mesmo sem sintomas: procure atendimento no mesmo dia.",
+      "Pressão acima da meta em várias medidas.",
+      "Tontura ao levantar, inchaço nas pernas ou tosse depois de começar um remédio novo.",
+      "Remédio acabando ou dúvidas sobre como tomar."
+    ]
+  },
+  checklists: [
+    { id: "medir-pa", t: "Antes de medir a pressão em casa", itens: [
+      "Fiquei 5 minutos sentado, descansando",
+      "Esvaziei a bexiga",
+      "Não tomei café, não fumei e não fiz exercício nos últimos 30 minutos",
+      "Costas apoiadas, pernas descruzadas, pés no chão",
+      "Braço sem roupa, apoiado na altura do coração",
+      "Fiquei em silêncio durante a medida",
+      "Anotei os valores com data e hora"
+    ]}
+  ],
+  quiz: [
+    { q: "Pressão alta sempre dá sintomas, como dor de cabeça.", v: false, e: "Na maioria das vezes ela não dá sintoma nenhum. Por isso é chamada de “doença silenciosa” e precisa ser medida." },
+    { q: "Se a pressão ficou boa, posso parar o remédio.", v: false, e: "A pressão está boa porque o remédio está funcionando. Parar por conta própria faz a pressão subir de novo." },
+    { q: "Sal rosa e sal grosso podem ser usados à vontade.", v: false, e: "Todos os tipos de sal têm sódio. O limite de cerca de 5 gramas por dia vale para todos." },
+    { q: "Salsicha, presunto e tempero pronto têm muito sódio.", v: true, e: "Alimentos industrializados e ultraprocessados são as maiores fontes escondidas de sal." },
+    { q: "Medir a pressão logo depois de tomar café ou fumar pode dar um valor alterado.", v: true, e: "Café, cigarro e exercício podem aumentar a pressão por um tempo. Espere 30 minutos." },
+    { q: "Chá de alho ou de folhas substitui o remédio para pressão.", v: false, e: "Nenhum chá substitui o tratamento. Converse com a equipe antes de usar qualquer chá, pois alguns interferem nos remédios." }
+  ],
+  refs: [
+    { t: "Sociedade Brasileira de Cardiologia, SBH e SBN. Diretriz Brasileira de Hipertensão Arterial – 2025. Arq Bras Cardiol. 2025;122(9):e20250624.", u: "https://abccardiol.org/wp-content/uploads/2025/09/2025-0624_Diretriz_Hipertensao_2025_port.x66747.pdf" },
+    { t: "Ministério da Saúde. Hipertensão (pressão alta) – Saúde de A a Z.", u: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hipertensao" },
+    { t: "Ministério da Saúde. Guia Alimentar para a População Brasileira. 2ª ed., 2014.", u: "https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_populacao_brasileira_2ed.pdf" }
+  ]
+},
+{
+  id: "prenatal", nome: "Pré-natal", cor: "#c2408e", icone: "i-gestante",
+  curto: "Consultas, exames, vacinas, suplementos, alimentação e sinais de alerta",
+  resumo: "O pré-natal é o acompanhamento da gestação na UBS. Ele protege você e o bebê. Comece assim que souber da gravidez, de preferência até a 12ª semana.",
+  secoes: [
+    { t: "Acompanhamento da gestação", itens: [
+      "Menstruação atrasou ou o teste deu positivo? Procure a UBS. O teste rápido de gravidez é gratuito.",
+      "Pela Rede Alyne, do Ministério da Saúde, a gestante deve ter no mínimo 7 consultas, intercaladas entre médico(a) e enfermeiro(a). Às vezes são necessárias mais.",
+      "Ritmo mais comum: 1 consulta por mês até 28 semanas; a cada 15 dias de 28 a 36 semanas; toda semana a partir de 36 semanas.",
+      "Leve a Caderneta da Gestante em todas as consultas e também na hora do parto.",
+      "O pré-natal inclui consulta com dentista e atividades educativas.",
+      "O(a) parceiro(a) também pode fazer o pré-natal do parceiro, com exames, vacinas e orientações.",
+      "Você tem direito a um acompanhante de sua escolha no parto e a saber com antecedência a maternidade onde será atendida."
+    ], link: { rota: "gestacao", txt: "Calcular semanas e ver o calendário do pré-natal" } },
+    { t: "Exames", itens: [
+      "No começo (1º trimestre): exames de sangue (como hemograma, tipo de sangue e fator Rh, glicemia), exame de urina e urocultura, testes rápidos de HIV, sífilis e hepatites B e C, toxoplasmose e outros que a equipe pedir. O ultrassom é pedido pela equipe.",
+      "Entre 24 e 28 semanas: exame da curva glicêmica, para descobrir diabetes da gestação, quando indicado.",
+      "No 3º trimestre: os exames de sangue, urina e testes rápidos são repetidos.",
+      "Quem tem sangue Rh negativo precisa de cuidados especiais. Avise a equipe.",
+      "Sempre pegue os resultados e leve na consulta seguinte."
+    ]},
+    { t: "Vacinas na gestação", itens: [
+      "dTpa (difteria, tétano e coqueluche): 1 dose em cada gestação, a partir de 20 semanas. Protege o bebê contra a coqueluche.",
+      "VSR (vírus sincicial respiratório): 1 dose a partir de 28 semanas. Protege o bebê contra a bronquiolite grave nos primeiros meses de vida.",
+      "Hepatite B e dupla adulto (dT): a equipe confere a caderneta e completa o que faltar.",
+      "Gripe (influenza) e covid-19: conforme o calendário e as campanhas do ano.",
+      "As vacinas da gestação são seguras e gratuitas. Algumas vacinas não são feitas na gravidez, e a equipe sabe quais."
+    ], dica: "Leve a caderneta de vacinação na primeira consulta do pré-natal." },
+    { t: "Suplementos", itens: [
+      "Ácido fólico: ajuda a prevenir problemas na formação do cérebro e da coluna do bebê. O ideal é começar antes de engravidar e seguir no início da gestação.",
+      "Sulfato ferroso (ferro): ajuda a prevenir anemia.",
+      "Carbonato de cálcio: o Ministério da Saúde recomenda para todas as gestantes, da 12ª semana até o parto, para ajudar a prevenir a pré-eclâmpsia (pressão alta da gravidez).",
+      "Tome o cálcio pelo menos 2 horas antes ou depois do ferro, porque um atrapalha a absorção do outro.",
+      "A dose e o tempo de uso de cada suplemento são orientados pela equipe. Não tome outras vitaminas, chás ou remédios sem conversar com ela."
+    ]},
+    { t: "Alimentação na gestação", itens: [
+      "Não é preciso comer por dois. É preciso comer melhor.",
+      "A base é comida de verdade: arroz, feijão, legumes, verduras, frutas, ovos, carnes e leite. Evite ultraprocessados e refrigerantes.",
+      "Com enjoo ou azia, faça refeições menores e mais vezes ao dia.",
+      "Beba bastante água.",
+      "Não coma carne, ovo ou peixe crus ou malpassados nem leite cru. Lave bem frutas e verduras. Isso previne a toxoplasmose.",
+      "Bebida alcoólica: nenhuma quantidade é segura na gestação. Cigarro e outras drogas também fazem mal ao bebê. A UBS pode ajudar a parar.",
+      "Café e chá preto ou mate: com moderação."
+    ]},
+    { t: "Chegando a hora", itens: [
+      "A partir de 36 semanas, deixe a mala da maternidade pronta e combine como vai chegar até lá.",
+      "Sinais de trabalho de parto: contrações que ficam regulares e mais fortes, perda de líquido ou sangramento. Nesses casos, vá à maternidade.",
+      "A data provável do parto é uma estimativa. É comum o bebê nascer entre 37 e 41 semanas.",
+      "Se chegar a 41 semanas sem o bebê nascer, a equipe vai encaminhar você para avaliação na maternidade."
+    ]}
+  ],
+  alerta: {
+    urgTitulo: "Vá à maternidade ou ligue 192",
+    urg: [
+      "Sangramento pela vagina.",
+      "Perda de líquido pela vagina.",
+      "Dor de cabeça forte, visão embaçada ou pontos brilhantes na vista.",
+      "Inchaço de repente no rosto e nas mãos.",
+      "Convulsão ou desmaio.",
+      "Febre.",
+      "Contrações ou dor na barriga regulares antes de 37 semanas.",
+      "O bebê parou de mexer ou está mexendo bem menos.",
+      "Dor forte na barriga ou falta de ar."
+    ],
+    ubs: [
+      "Ardor ou dor para urinar.",
+      "Corrimento com cheiro forte ou coceira.",
+      "Vômitos frequentes que não deixam você se alimentar.",
+      "Inchaço nas pernas.",
+      "Tristeza, desânimo ou ansiedade que não passam."
+    ]
+  },
+  checklists: [
+    { id: "prenatal-dia", t: "Meu pré-natal em dia", itens: [
+      "Comecei o pré-natal até 12 semanas",
+      "Levo a Caderneta da Gestante em todas as consultas",
+      "Fiz os exames do início da gestação e os testes rápidos",
+      "Tomei a vacina dTpa (a partir de 20 semanas)",
+      "Tomei a vacina VSR (a partir de 28 semanas)",
+      "Estou com hepatite B, gripe e covid-19 em dia",
+      "Tomo os suplementos como a equipe orientou",
+      "Fui ao dentista da UBS",
+      "Sei qual é a minha maternidade de referência"
+    ]},
+    { id: "mala", t: "Mala da maternidade", itens: [
+      "Documento com foto e Cartão do SUS",
+      "Caderneta da Gestante e resultados de exames",
+      "Roupas confortáveis e sutiã para amamentar",
+      "Absorventes para o pós-parto",
+      "Itens de higiene pessoal",
+      "Roupinhas, fraldas e manta para o bebê",
+      "Roupa para o bebê sair da maternidade",
+      "Contato do acompanhante combinado"
+    ]}
+  ],
+  quiz: [
+    { q: "Gestante não pode tomar vacina.", v: false, e: "Várias vacinas são recomendadas na gestação, como dTpa, VSR, gripe e covid-19. Elas protegem a mãe e o bebê." },
+    { q: "A gestante precisa comer por dois.", v: false, e: "O importante é a qualidade da comida, não a quantidade dobrada." },
+    { q: "Gestante pode e deve ir ao dentista.", v: true, e: "O cuidado com a boca faz parte do pré-natal. Avise o dentista que está grávida." },
+    { q: "Perder líquido pela vagina é motivo para procurar a maternidade.", v: true, e: "Pode ser a bolsa rompendo. Procure atendimento na hora." },
+    { q: "Um pouco de bebida alcoólica na gestação não faz mal.", v: false, e: "Não existe quantidade segura de álcool na gravidez." },
+    { q: "Atividade física leve é permitida na maioria das gestações.", v: true, e: "Caminhar e alongar costumam fazer bem. Confirme com a equipe se está liberada para você." }
+  ],
+  refs: [
+    { t: "Ministério da Saúde. Portaria GM/MS nº 5.350, de 12 de setembro de 2024 (Rede Alyne).", u: "https://acoesnacionais.iff.fiocruz.br/wp-content/uploads/bp-attachments/23250/PRT_GM_MS_5350_2024_diretrizes.pdf" },
+    { t: "Ministério da Saúde. Calendário Nacional de Vacinação 2026 – Gestante.", u: "https://www.gov.br/saude/pt-br/vacinacao/calendario-tecnico/calendario-tecnico-nacional-de-vacinacao-gestante" },
+    { t: "Ministério da Saúde. Nota Técnica Conjunta nº 251/2024 – Suplementação de cálcio durante a gestação.", u: "https://portaldeboaspraticas.iff.fiocruz.br/biblioteca/nota-tecnica-conjunta-no-251-2024-suplementacao-de-calcio-durante-a-gestacao/" },
+    { t: "Agência Gov. Ministério da Saúde chama gestantes para receberem vacina contra a bronquiolite (VSR), 16/12/2025.", u: "https://agenciagov.ebc.com.br/noticias/202512/saude-reforca-vacinacao-de-gestantes-contra-bronquiolite-antes-do-periodo-de-maior-circulacao-do-virus" },
+    { t: "Ministério da Saúde. Gravidez – Saúde de A a Z.", u: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/g/gravidez" }
+  ]
+},
+{
+  id: "puericultura", nome: "Puericultura", cor: "#d9692b", icone: "i-bebe",
+  curto: "Consultas do bebê, desenvolvimento, amamentação, comida e vacinas",
+  resumo: "Puericultura é o acompanhamento do crescimento e do desenvolvimento do bebê e da criança na UBS, mesmo quando ela está bem.",
+  secoes: [
+    { t: "Consultas de acompanhamento", itens: [
+      "A primeira consulta na UBS deve ser na primeira semana de vida.",
+      "O Ministério da Saúde recomenda consultas com 1 semana, 1, 2, 4, 6, 9, 12, 18 e 24 meses e, depois, uma vez por ano.",
+      "Na consulta, a equipe avalia peso, altura, tamanho da cabeça, desenvolvimento, vacinas, alimentação e sono.",
+      "Leve sempre a Caderneta da Criança. Ela também existe na versão digital, no aplicativo Meu SUS Digital.",
+      "Testes do recém-nascido: pezinho (do 3º ao 5º dia de vida), orelhinha, olhinho, coraçãozinho e linguinha. Confira se todos foram feitos."
+    ], link: { rota: "marcos", txt: "Ver os marcos do desenvolvimento por idade" } },
+    { t: "Amamentação", itens: [
+      "Leite materno é o alimento ideal: só leite materno até os 6 meses, sem água, chá ou outros leites. Depois, continue até 2 anos ou mais.",
+      "Comece na primeira hora de vida e amamente sempre que o bebê quiser, de dia e de noite.",
+      "Boa pega: boca bem aberta, lábios virados para fora, queixo encostado no peito e boa parte da aréola dentro da boca. Amamentar não deve doer.",
+      "Evite mamadeira e chupeta: elas atrapalham a amamentação.",
+      "Leite fraco não existe. Quanto mais o bebê mama, mais leite a mãe produz.",
+      "Leite materno retirado pode ser guardado na geladeira por até 12 horas e no congelador por até 15 dias.",
+      "Dor, rachadura, peito empedrado ou vermelho com febre: procure a UBS. Há ajuda para esses problemas."
+    ], dica: "Quem trabalha com carteira assinada tem direito a pausas para amamentar até o bebê completar 6 meses." },
+    { t: "Introdução alimentar (a partir de 6 meses)", itens: [
+      "Aos 6 meses, comece a oferecer outros alimentos e continue amamentando.",
+      "Ofereça comida de verdade: frutas, legumes, verduras, arroz, batata, mandioca, feijões, carnes e ovo.",
+      "Amasse com o garfo. Não bata no liquidificador nem passe na peneira. Aumente a consistência aos poucos até a comida da família, por volta de 1 ano.",
+      "Ofereça água entre as refeições.",
+      "Não ofereça açúcar nem alimentos com açúcar antes dos 2 anos. Evite ultraprocessados: biscoitos, salgadinhos, suco de caixinha, refrigerante e embutidos.",
+      "Não ofereça mel antes de 1 ano, pelo risco de botulismo.",
+      "Use pouco sal e temperos naturais. Respeite a fome e a saciedade do bebê, sem forçar. Coma junto, sem telas.",
+      "Para evitar engasgo: alimente sempre sentado e com um adulto perto. Corte uvas e alimentos redondos em pedaços pequenos."
+    ]},
+    { t: "Vacinação", itens: [
+      "Ao nascer, ainda na maternidade: BCG e hepatite B.",
+      "As outras vacinas seguem o Calendário Nacional de Vacinação, que é atualizado com frequência. Em 2026, por exemplo, entrou a vacina pneumocócica 20-valente.",
+      "Vacina atrasada? Procure a UBS para colocar em dia. Em geral, as doses já tomadas continuam valendo.",
+      "Febre baixa, dor ou vermelhidão no local podem acontecer e passam em poucos dias.",
+      "Confira a situação vacinal na Caderneta da Criança ou no aplicativo Meu SUS Digital."
+    ]},
+    { t: "Cuidados com o bebê", itens: [
+      "Sono seguro: sempre de barriga para cima, no berço, em colchão firme, sem travesseiro, protetor, bichinhos ou cobertas soltas. Nos primeiros meses, o berço pode ficar no quarto dos pais.",
+      "Não fume perto do bebê nem dentro de casa.",
+      "Umbigo: mantenha limpo e seco e siga a orientação da equipe. Não coloque moeda, faixa, pó ou pomada caseira.",
+      "Banho com água morna (teste com o cotovelo). Nunca deixe o bebê sozinho na banheira, nem por um segundo.",
+      "Na troca de fralda, limpe com água e algodão ou pano macio e seque bem para evitar assaduras.",
+      "No carro, use o bebê-conforto virado para trás, no banco de trás.",
+      "Evite telas antes dos 2 anos. Converse, cante, leia e brinque com o bebê todos os dias.",
+      "Quando nascer o primeiro dente, escove com creme dental com flúor, na quantidade de um grão de arroz."
+    ]}
+  ],
+  alerta: {
+    urg: [
+      "Não consegue mamar ou vomita tudo.",
+      "Febre em bebê com menos de 3 meses.",
+      "Respiração rápida, gemido ou costelas afundando ao respirar.",
+      "Muito molinho, sonolento demais ou difícil de acordar.",
+      "Convulsão.",
+      "Pele azulada, roxa ou muito pálida.",
+      "Pele amarela nas primeiras 24 horas ou que se espalha para a barriga e as pernas.",
+      "Moleira estufada ou muito funda, ou poucas fraldas molhadas."
+    ],
+    ubs: [
+      "Umbigo com vermelhidão em volta, pus ou mau cheiro.",
+      "Dificuldade para amamentar ou dor no peito.",
+      "Bebê que não está ganhando peso.",
+      "Assadura que não melhora.",
+      "Dúvidas sobre o desenvolvimento."
+    ]
+  },
+  checklists: [
+    { id: "primeiros-dias", t: "Primeiros dias do bebê", itens: [
+      "Teste do pezinho feito (do 3º ao 5º dia de vida)",
+      "Testes da orelhinha, olhinho, coraçãozinho e linguinha feitos",
+      "Vacinas BCG e hepatite B registradas na caderneta",
+      "Consulta na UBS na primeira semana de vida",
+      "Amamentação sem dor e com boa pega",
+      "Bebê dormindo de barriga para cima, em berço seguro",
+      "Caderneta da Criança guardada em lugar fácil"
+    ]}
+  ],
+  quiz: [
+    { q: "Bebê que só mama no peito precisa de água ou chá nos primeiros 6 meses.", v: false, e: "Até os 6 meses, o leite materno tem toda a água de que o bebê precisa." },
+    { q: "O bebê deve dormir de barriga para cima.", v: true, e: "Essa posição diminui muito o risco de morte súbita do bebê." },
+    { q: "Pode dar mel para bebê antes de 1 ano.", v: false, e: "Antes de 1 ano, o mel pode causar botulismo, uma doença grave." },
+    { q: "O andador ajuda o bebê a andar mais cedo.", v: false, e: "O andador não ajuda o desenvolvimento e causa muitos acidentes, como quedas em escadas. A Sociedade Brasileira de Pediatria não recomenda." },
+    { q: "Existe leite materno fraco.", v: false, e: "O leite materno é sempre completo. Quanto mais o bebê mama, mais leite a mãe produz." },
+    { q: "Açúcar não deve ser oferecido antes dos 2 anos.", v: true, e: "É uma recomendação do Guia Alimentar para Crianças Menores de 2 Anos." }
+  ],
+  refs: [
+    { t: "Ministério da Saúde. Guia Alimentar para Crianças Brasileiras Menores de 2 Anos. 2019.", u: "https://portaldeboaspraticas.iff.fiocruz.br/wp-content/uploads/2019/11/guia_da_crianca_2019.pdf" },
+    { t: "Ministério da Saúde. Caderneta Digital da Criança.", u: "https://www.gov.br/saude/caderneta-digital-da-crianca" },
+    { t: "Ministério da Saúde. Calendário Nacional de Vacinação 2026 – Criança.", u: "https://www.gov.br/saude/pt-br/vacinacao/calendario-tecnico/calendario-tecnico-nacional-de-vacinacao-crianca" },
+    { t: "Agência Gov. Dia D de multivacinação 2026 – vacina pneumocócica 20-valente incorporada ao calendário.", u: "https://agenciagov.ebc.com.br/noticias/202608/dia-d-mobiliza-criancas-e-adolescentes-para-atualizar-a-caderneta-de-vacinacao" },
+    { t: "Sociedade Brasileira de Pediatria.", u: "https://www.sbp.com.br/" }
+  ]
+},
+{
+  id: "crianca", nome: "Saúde da criança", cor: "#b07b00", icone: "i-crianca",
+  curto: "Acidentes em casa, higiene, doenças comuns e sinais de alerta",
+  resumo: "Crianças exploram tudo, e isso é ótimo. Com alguns cuidados em casa, dá para evitar a maioria dos acidentes e cuidar das doenças mais comuns.",
+  secoes: [
+    { t: "Prevenção de acidentes em casa", itens: [
+      "Queimaduras: cabo das panelas virado para dentro, use as bocas de trás do fogão e mantenha a criança longe da cozinha enquanto cozinha. Não tome nada quente com criança no colo.",
+      "Afogamento: nunca deixe a criança sozinha perto de água, nem por um minuto. Esvazie baldes e bacias; tampe caixa d'água, poço e tanque. O afogamento é rápido e silencioso.",
+      "Quedas: telas ou grades em janelas, sacadas e lajes; portão na escada. Não deixe o bebê sozinho na cama, no sofá ou no trocador. Andador não é recomendado.",
+      "Engasgo e sufocação: moedas, pilhas e baterias tipo botão, ímãs, sacos plásticos, balões e peças pequenas longe das crianças. Escolha brinquedos próprios para a idade.",
+      "Intoxicação: remédios, produtos de limpeza e venenos trancados e no alto, na embalagem original. Nunca guarde produto em garrafa de refrigerante.",
+      "Choque elétrico: protetor nas tomadas e fios fora do alcance.",
+      "No carro: sempre cadeirinha ou assento de elevação adequado. Crianças com menos de 10 anos e menos de 1,45 m viajam no banco de trás."
+    ], dica: "Em caso de intoxicação, ligue para o Disque-Intoxicação da Anvisa: 0800 722 6001 (gratuito). Se a criança estiver mal, ligue 192." },
+    { t: "Higiene", itens: [
+      "Lave as mãos da criança e as suas com água e sabão: antes de comer, depois do banheiro, depois de brincar e ao chegar da rua.",
+      "Escove os dentes desde o primeiro dente, pelo menos 2 vezes ao dia, com creme dental com flúor: um grão de arroz até 3 anos e um grão de ervilha a partir de 3 anos. A escovação da noite é a mais importante.",
+      "Até os 6 ou 7 anos, um adulto deve ajudar na escovação. Leve a criança ao dentista da UBS.",
+      "Banho todos os dias, unhas curtas e limpas e calçado para brincar na terra (ajuda a evitar vermes).",
+      "Água para beber filtrada ou fervida. Sem filtro, use 2 gotas de hipoclorito de sódio 2,5% por litro e espere 30 minutos.",
+      "Lave bem frutas e verduras."
+    ]},
+    { t: "Doenças comuns na infância", itens: [
+      "Resfriado e gripe: líquidos, descanso e soro fisiológico no nariz. Antibiótico não trata vírus.",
+      "Febre é uma defesa do corpo. Deixe a criança com roupas leves e ofereça líquidos. Use remédio para febre só como a equipe orientou, na dose certa para o peso da criança. Não passe álcool no corpo.",
+      "Diarreia: o mais importante é evitar a desidratação. Ofereça mais líquidos e soro de reidratação oral (grátis na UBS) depois de cada evacuação. Continue amamentando e alimentando.",
+      "Vômitos: ofereça líquidos aos poucos, em pequenas quantidades, várias vezes.",
+      "Não dê remédios por conta própria, nem os que sobraram de outra vez ou de outra criança.",
+      "Vacinas em dia previnem doenças graves, como sarampo, coqueluche e meningite."
+    ]}
+  ],
+  alerta: {
+    urg: [
+      "Não consegue beber ou mamar, ou vomita tudo.",
+      "Convulsão.",
+      "Muito sonolenta, mole ou difícil de acordar.",
+      "Respiração rápida ou difícil, chiado forte ou costelas afundando.",
+      "Sinais de desidratação: boca seca, olhos fundos, choro sem lágrimas, quase sem xixi.",
+      "Manchas roxas na pele que não somem ao apertar, junto com febre.",
+      "Febre em bebê com menos de 3 meses.",
+      "Engasgo, batida forte na cabeça, queimadura grande, intoxicação ou afogamento: ligue 192."
+    ],
+    ubs: [
+      "Febre que dura mais de 2 dias.",
+      "Diarreia com sangue (procure no mesmo dia).",
+      "Dor de ouvido ou secreção saindo do ouvido.",
+      "Olho vermelho com secreção.",
+      "Manchas na pele, coceira ou piolho que não melhora."
+    ]
+  },
+  checklists: [
+    { id: "casa-segura", t: "Casa segura para a criança", itens: [
+      "Remédios e produtos de limpeza trancados e no alto",
+      "Cabos de panela virados para dentro do fogão",
+      "Baldes vazios e caixa d'água tampada",
+      "Telas ou grades nas janelas e sacadas",
+      "Protetores nas tomadas",
+      "Moedas, pilhas, ímãs e sacos plásticos fora do alcance",
+      "Cadeirinha adequada no carro",
+      "Número 192 e Disque-Intoxicação anotados perto do telefone"
+    ]}
+  ],
+  quiz: [
+    { q: "Remédios e produtos de limpeza devem ficar trancados e fora do alcance.", v: true, e: "Intoxicação é um dos acidentes mais comuns com crianças pequenas." },
+    { q: "Criança com diarreia deve ficar sem comer.", v: false, e: "Ela deve continuar se alimentando e mamando, e tomar mais líquidos e soro." },
+    { q: "Uma criança pode se afogar em poucos centímetros de água, como em um balde.", v: true, e: "Por isso, nunca deixe a criança sozinha perto de água e esvazie baldes e bacias." },
+    { q: "Toda febre precisa de antibiótico.", v: false, e: "A maioria das febres é causada por vírus, e antibiótico não age contra vírus." },
+    { q: "Criança pequena pode ir no colo no banco da frente se o trajeto for curto.", v: false, e: "Criança deve ir sempre na cadeirinha adequada, no banco de trás, em qualquer trajeto." }
+  ],
+  refs: [
+    { t: "Ministério da Saúde. Saúde da Criança – Saúde de A a Z.", u: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca" },
+    { t: "Ministério da Saúde. Caderneta Digital da Criança.", u: "https://www.gov.br/saude/caderneta-digital-da-crianca" },
+    { t: "Sociedade Brasileira de Pediatria.", u: "https://www.sbp.com.br/" },
+    { t: "Criança Segura Safe Kids Brasil – prevenção de acidentes.", u: "https://criancasegura.org.br/" }
+  ]
+},
+{
+  id: "mulher", nome: "Saúde da mulher", cor: "#8a3fb5", icone: "i-mulher",
+  curto: "Métodos contraceptivos, ISTs, exames de mama e colo do útero, menopausa",
+  resumo: "Cuidar da saúde em todas as fases: planejar (ou não) uma gravidez, prevenir infecções, fazer os exames na idade certa e passar pela menopausa com qualidade de vida.",
+  secoes: [
+    { t: "Métodos contraceptivos no SUS", itens: [
+      "Camisinha masculina e feminina: o único método que também protege contra infecções sexualmente transmissíveis (ISTs). Grátis na UBS.",
+      "Pílula (comprimido diário), injeção mensal ou injeção a cada 3 meses.",
+      "DIU de cobre: dura até 10 anos, pode ser usado por quem nunca teve filhos e pode ser retirado quando a mulher quiser.",
+      "Implante no braço: um bastonete pequeno colocado sob a pele, que dura até 3 anos. Foi incorporado ao SUS para mulheres de 14 a 49 anos, e a oferta está sendo ampliada. Pergunte na sua UBS.",
+      "Pílula do dia seguinte: só para emergências, o quanto antes, até 5 dias depois da relação. Não é método de rotina. Gratuita na UBS.",
+      "Laqueadura e vasectomia: métodos definitivos. Pela Lei 14.443/2022, podem ser feitas a partir de 21 anos ou com pelo menos 2 filhos vivos, sem precisar de autorização do cônjuge, com prazo mínimo de 60 dias entre o pedido e a cirurgia.",
+      "A equipe ajuda você a escolher o método que combina com sua vida e sua saúde."
+    ]},
+    { t: "Prevenção de ISTs", itens: [
+      "Sífilis, HIV, hepatites B e C, HPV, gonorreia, clamídia e herpes são algumas ISTs.",
+      "Use camisinha em todas as relações: vaginal, anal e oral.",
+      "Faça os testes rápidos de HIV, sífilis e hepatites B e C na UBS. São gratuitos e o resultado sai em cerca de 30 minutos.",
+      "Vacina do HPV: dose única para meninas e meninos de 9 a 14 anos. Jovens de 15 a 19 anos que não se vacinaram podem tomar no SUS até 31 de dezembro de 2026. Vacina de hepatite B: para todas as idades.",
+      "Relação sem camisinha ou violência sexual? Procure atendimento o quanto antes: a PEP (remédio para prevenir o HIV) deve começar em até 72 horas.",
+      "Corrimento diferente, ferida, verruga, ardor para urinar ou dor na relação: procure a UBS. O(a) parceiro(a) também precisa ser tratado."
+    ]},
+    { t: "Câncer do colo do útero", itens: [
+      "É causado principalmente pelo HPV e pode ser evitado com a vacina e o exame de rastreamento.",
+      "O SUS está implantando aos poucos o teste DNA-HPV: para mulheres e pessoas com útero de 25 a 64 anos, a cada 5 anos quando o resultado é negativo.",
+      "Onde o teste DNA-HPV ainda não chegou, o preventivo (Papanicolaou) continua seguro e eficaz. Siga o intervalo que a equipe orientar.",
+      "Mesmo quem tomou a vacina deve fazer o exame na idade indicada.",
+      "Sangramento depois da relação, fora da menstruação ou depois da menopausa: procure a UBS."
+    ]},
+    { t: "Câncer de mama", itens: [
+      "De 50 a 74 anos: mamografia de rastreamento a cada 2 anos.",
+      "De 40 a 49 anos: a mulher pode fazer a mamografia pelo SUS mesmo sem sintomas, decidindo junto com o profissional depois de conversar sobre benefícios e riscos.",
+      "Acima de 74 anos: a decisão é individual, conversada com a equipe.",
+      "Conheça seu corpo. Procure a UBS se notar caroço na mama ou na axila, pele repuxada ou com aspecto de casca de laranja, líquido saindo do bico, bico que mudou de formato ou vermelhidão que não passa.",
+      "Mãe ou irmã com câncer de mama ou de ovário? Conte à equipe: pode ser preciso um acompanhamento diferente.",
+      "Atividade física, peso saudável, evitar álcool e amamentar ajudam a diminuir o risco."
+    ]},
+    { t: "Climatério e menopausa", itens: [
+      "Climatério é a fase de transição entre a vida reprodutiva e a não reprodutiva, em geral entre os 40 e os 65 anos. A menopausa é a última menstruação, confirmada depois de 12 meses sem menstruar.",
+      "Sintomas comuns: ondas de calor, suor à noite, mudanças no sono e no humor, secura vaginal e menstruação irregular antes de parar.",
+      "O que ajuda: atividade física, alimentação saudável, não fumar, evitar álcool, roupas leves, dormir bem e usar lubrificante à base de água.",
+      "Existem tratamentos, inclusive com hormônios, que precisam ser avaliados caso a caso pela equipe.",
+      "Enquanto não completar 12 meses sem menstruar, ainda é possível engravidar. Converse sobre contracepção.",
+      "Sangramento depois da menopausa: procure a UBS."
+    ]}
+  ],
+  alerta: {
+    urg: [
+      "Violência sexual: procure atendimento o quanto antes (o ideal é em até 72 horas) para receber prevenção de HIV, ISTs e gravidez. Ligue 180 para apoio.",
+      "Sangramento vaginal muito intenso.",
+      "Dor forte no pé da barriga com menstruação atrasada.",
+      "Febre com dor forte na barriga ou no pé da barriga."
+    ],
+    ubs: [
+      "Caroço na mama ou na axila.",
+      "Sangramento depois da relação ou depois da menopausa.",
+      "Corrimento diferente, feridas ou verrugas na região genital.",
+      "Relação sem proteção ou esquecimento da pílula.",
+      "Vontade de começar ou trocar de método contraceptivo."
+    ]
+  },
+  checklists: [
+    { id: "mulher-dia", t: "Minha saúde em dia", itens: [
+      "Exame do colo do útero em dia (25 a 64 anos)",
+      "Conversei sobre mamografia (a partir de 40 anos)",
+      "Vacinas em dia: hepatite B, dupla adulto e HPV (se na idade)",
+      "Fiz os testes rápidos de HIV, sífilis e hepatites",
+      "Uso um método contraceptivo que escolhi com a equipe",
+      "Uso camisinha para me proteger de ISTs",
+      "Medi a pressão e a glicose conforme orientado"
+    ]}
+  ],
+  quiz: [
+    { q: "A camisinha protege contra gravidez e contra ISTs.", v: true, e: "É o único método que faz as duas coisas ao mesmo tempo." },
+    { q: "A pílula anticoncepcional também protege contra ISTs.", v: false, e: "A pílula só evita a gravidez. Para ISTs, use camisinha." },
+    { q: "Depois da menopausa, não é mais preciso se preocupar com ISTs.", v: false, e: "As ISTs podem acontecer em qualquer idade. A camisinha continua importante." },
+    { q: "A vacina do HPV ajuda a prevenir o câncer do colo do útero.", v: true, e: "O HPV é a principal causa desse câncer. A vacina é gratuita de 9 a 14 anos." },
+    { q: "O DIU só pode ser usado por quem já teve filhos.", v: false, e: "O DIU pode ser usado também por quem nunca teve filhos." },
+    { q: "A pílula do dia seguinte pode ser usada como método de rotina.", v: false, e: "Ela é só para emergências. Para o dia a dia, existem métodos mais eficazes." }
+  ],
+  refs: [
+    { t: "INCA. Diretrizes Brasileiras para o Rastreamento do Câncer do Colo do Útero, 3ª ed., v. 1: DNA-HPV. 2025.", u: "https://ninho.inca.gov.br/jspui/bitstream/123456789/17858/3/Diretrizes%20para%20o%20Rastreamento%20do%20c%c3%a2ncer%20do%20colo%20do%20%c3%batero_2025_completo.pdf" },
+    { t: "INCA. Folheto: o que muda com o teste DNA-HPV. 2025.", u: "https://ninho.inca.gov.br/jspui/bitstream/123456789/17744/1/Folder_Cancer_Colo_Utero_Web.pdf" },
+    { t: "INCA. Controle do Câncer de Mama.", u: "https://www.gov.br/inca/pt-br/assuntos/gestor-e-profissional-de-saude/controle-do-cancer-de-mama" },
+    { t: "Agência Brasil. Ministério da Saúde passa a recomendar mamografia a partir dos 40 anos, 23/09/2025.", u: "https://www.diariodepernambuco.com.br/dp-/dp-saude/2025/09/11696495-ministerio-da-saude-passa-a-recomendar-mamografia-a-partir-dos-40-anos.html" },
+    { t: "Ministério da Saúde. Nota Técnica Conjunta nº 419/2025 – Implante contraceptivo subdérmico (14 a 49 anos).", u: "https://www.gov.br/saude/pt-br/composicao/saps/notas-tecnicas-e-informativas/nota-tecnica-conjunta-no-419-2025-dgci-desco-saps-ms" },
+    { t: "Agência Gov. Vacinação contra o HPV para jovens de 15 a 19 anos é prorrogada até dezembro de 2026.", u: "https://agenciagov.ebc.com.br/noticias/202607/vacinacao-contra-o-hpv-para-jovens-de-15-a-19-anos-e-prorrogada-ate-dezembro" },
+    { t: "Brasil. Lei nº 14.443, de 2 de setembro de 2022 (planejamento familiar).", u: "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14443.htm" }
+  ]
+},
+{
+  id: "mental", nome: "Saúde mental", cor: "#0f8577", icone: "i-mente",
+  curto: "Ansiedade, depressão, saúde mental materna e onde buscar ajuda",
+  resumo: "Saúde mental faz parte da saúde. Todo mundo pode passar por momentos difíceis, e pedir ajuda é sinal de força. A UBS também cuida disso.",
+  respiracao: true,
+  secoes: [
+    { t: "Ansiedade", itens: [
+      "Sentir ansiedade de vez em quando é normal. Vira problema quando é muito forte, frequente e atrapalha o dia a dia.",
+      "Sinais: preocupação o tempo todo, inquietação, coração acelerado, falta de ar, aperto no peito, tremor, insônia, irritação ou crises de medo muito forte.",
+      "O que ajuda: respiração lenta, atividade física, rotina de sono, menos café, álcool e notícias, e conversar com alguém de confiança.",
+      "Dor no peito e falta de ar também podem ser do coração. Na dúvida, procure atendimento."
+    ]},
+    { t: "Depressão", itens: [
+      "Depressão é uma doença. Não é frescura nem fraqueza, e tem tratamento.",
+      "Sinais que duram 2 semanas ou mais: tristeza ou vazio na maior parte do dia, perda de interesse ou de prazer, cansaço, mudança no sono e no apetite, dificuldade de concentração, culpa e pensamentos de morte.",
+      "O tratamento pode incluir conversa com profissional (psicoterapia), grupos, atividade física e, às vezes, remédios, sempre com acompanhamento.",
+      "Não use remédio de outra pessoa e não pare o seu por conta própria.",
+      "Álcool e outras drogas pioram a depressão."
+    ]},
+    { t: "Saúde mental materna", itens: [
+      "Nos primeiros dias depois do parto, muitas mulheres ficam chorosas e sensíveis. Esse “baby blues” costuma passar sozinho em até 2 semanas.",
+      "Depressão pós-parto: tristeza, desânimo, ansiedade forte, culpa ou dificuldade de cuidar de si ou do bebê por mais de 2 semanas. Pode começar na gravidez ou nos meses depois do parto.",
+      "Não é culpa da mãe e tem tratamento. Na maioria das vezes, o tratamento é compatível com a amamentação, e a equipe avalia.",
+      "Família e amigos: ajudem nas tarefas, deixem a mãe descansar e escutem sem julgar.",
+      "Pensamentos de se machucar ou de machucar o bebê, ou ver e ouvir coisas que os outros não veem, exigem atendimento imediato."
+    ]},
+    { t: "Cuidando da mente no dia a dia", itens: [
+      "Tente dormir e acordar em horários parecidos.",
+      "Movimente o corpo: uma caminhada já ajuda.",
+      "Mantenha contato com pessoas de quem você gosta.",
+      "Reserve um tempo para algo que dá prazer: música, oração, plantas, artesanato, conversa.",
+      "Diminua álcool, cigarro e excesso de telas, principalmente à noite.",
+      "Divida o problema: falar alivia."
+    ]},
+    { t: "Quando e onde buscar ajuda", itens: [
+      "UBS: é a porta de entrada. A equipe escuta, acompanha, oferece grupos e encaminha quando precisa.",
+      "CAPS (Centro de Atenção Psicossocial): para sofrimento intenso e persistente, inclusive por álcool e drogas (CAPS AD) e para crianças e adolescentes (CAPSi).",
+      "CVV – 188: apoio emocional gratuito, 24 horas por dia, por telefone, chat ou e-mail (cvv.org.br).",
+      "SAMU 192 ou UPA: em crise com risco de vida.",
+      "Violência: Ligue 180 (mulheres) e Disque 100 (crianças, idosos e direitos humanos)."
+    ]}
+  ],
+  alerta: {
+    urg: [
+      "Pensamentos de tirar a própria vida, plano ou tentativa: ligue 192 ou vá à UPA. Não deixe a pessoa sozinha e afaste o que possa machucar.",
+      "Ver ou ouvir coisas que os outros não veem, com agitação ou confusão.",
+      "Agitação intensa ou agressividade.",
+      "Mãe com pensamentos de machucar o bebê.",
+      "Uso de álcool ou drogas com sonolência profunda ou desmaio."
+    ],
+    ubs: [
+      "Tristeza, desânimo ou ansiedade por mais de 2 semanas.",
+      "Insônia que não melhora.",
+      "Usar álcool ou remédios para aliviar o sofrimento.",
+      "Crises de pânico.",
+      "Tristeza intensa depois do parto."
+    ]
+  },
+  checklists: [
+    { id: "autocuidado", t: "Meu autocuidado da semana", itens: [
+      "Dormi em horários parecidos",
+      "Me movimentei pelo menos 3 vezes",
+      "Conversei com alguém de confiança",
+      "Fiz algo de que gosto",
+      "Diminuí álcool, cigarro ou telas",
+      "Pedi ajuda quando precisei"
+    ]}
+  ],
+  quiz: [
+    { q: "Depressão é frescura ou falta de força de vontade.", v: false, e: "Depressão é uma doença real, que tem tratamento." },
+    { q: "Procurar ajuda é sinal de força.", v: true, e: "Reconhecer que precisa de apoio é um passo de coragem." },
+    { q: "Perguntar a alguém se pensa em suicídio pode dar a ideia para a pessoa.", v: false, e: "Falar com respeito e acolher ajuda a pessoa a se abrir e buscar apoio." },
+    { q: "Tristeza forte depois do parto que dura mais de 2 semanas merece atenção.", v: true, e: "Pode ser depressão pós-parto, que tem tratamento. Procure a UBS." },
+    { q: "Atividade física e sono regular ajudam a saúde mental.", v: true, e: "São parte importante do cuidado, junto com o acompanhamento." }
+  ],
+  refs: [
+    { t: "Ministério da Saúde. Saúde Mental – Saúde de A a Z.", u: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-mental" },
+    { t: "CVV – Centro de Valorização da Vida (188).", u: "https://cvv.org.br/" }
+  ]
+},
+{
+  id: "onde-ir", nome: "Onde buscar atendimento", cor: "#0b57a4", icone: "i-local",
+  curto: "Quando procurar a UBS, a UPA ou ligar para o SAMU 192",
+  resumo: "Saber para onde ir economiza tempo e pode salvar vidas. Em uma emergência, na dúvida, ligue 192.",
+  especial: "servicos",
+  secoes: [
+    { t: "Como ligar para o SAMU 192", itens: [
+      "A ligação é gratuita, de qualquer telefone, 24 horas.",
+      "Fale com calma: o que aconteceu, a idade da pessoa e se ela está acordada e respirando.",
+      "Diga o endereço completo, com um ponto de referência.",
+      "Responda às perguntas e só desligue quando mandarem. Siga as orientações até a equipe chegar.",
+      "Se puder, deixe alguém na rua ou no portão para indicar o caminho."
+    ]},
+    { t: "Gestantes", itens: [
+      "Sangramento, perda de líquido, contrações regulares ou bebê mexendo menos: vá direto à maternidade de referência.",
+      "Se não tiver como ir ou estiver muito mal, ligue 192.",
+      "Leve a Caderneta da Gestante e um documento."
+    ]}
+  ],
+  quiz: [
+    { q: "Para renovar receita e acompanhar a pressão, o lugar certo é a UBS.", v: true, e: "A UBS cuida do acompanhamento contínuo, perto de casa." },
+    { q: "Dor forte no peito pode esperar a consulta da UBS.", v: false, e: "Dor forte no peito é emergência. Ligue 192." },
+    { q: "O SAMU 192 é gratuito e funciona 24 horas.", v: true, e: "Pode ligar de qualquer telefone, inclusive celular sem crédito." },
+    { q: "A UPA é o melhor lugar para tomar as vacinas de rotina.", v: false, e: "As vacinas de rotina são aplicadas na sala de vacina da UBS." }
+  ],
+  refs: [
+    { t: "Ministério da Saúde. SAMU 192.", u: "https://www.gov.br/saude/pt-br/composicao/saes/samu-192" },
+    { t: "Ministério da Saúde. Saúde de A a Z.", u: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z" }
+  ]
+}
+];
+
+/* Serviços (tema "Onde buscar atendimento") */
+const SERVICOS = [
+  { id: "ubs", nome: "UBS", icone: "i-casa", cor: "#1b7343", sub: "Cuidado do dia a dia, perto de casa",
+    itens: ["Consultas e acompanhamento de pressão alta, diabetes, pré-natal e crianças", "Vacinas, curativos e testes rápidos", "Renovação de receitas e farmácia", "Exame preventivo, planejamento reprodutivo, dentista e saúde mental", "Sintomas leves, como resfriado ou dor leve"] },
+  { id: "upa", nome: "UPA 24h", icone: "i-hospital", cor: "#b26a00", sub: "Urgência: precisa de atendimento hoje",
+    itens: ["Febre alta que não baixa", "Vômitos ou diarreia com sinais de desidratação", "Corte que precisa de pontos", "Torção ou suspeita de fratura sem gravidade", "Crise de asma ou dor forte", "Quando a UBS está fechada e o problema não pode esperar"] },
+  { id: "samu", nome: "SAMU 192", icone: "i-ambulancia", cor: "#b42318", sub: "Emergência com risco de vida: ligue 192",
+    itens: ["Dor forte no peito", "Sinais de AVC: boca torta, fraqueza de um lado, fala enrolada", "Falta de ar forte", "Desmaio, pessoa que não acorda ou convulsão", "Sangramento intenso, acidente ou queda grave, queimadura grande", "Intoxicação grave ou tentativa de suicídio"] }
+];
+const SITUACOES = [
+  ["Preciso renovar a receita do remédio contínuo", "ubs"],
+  ["Quero tomar uma vacina", "ubs"],
+  ["Estou com nariz escorrendo e tosse leve, sem falta de ar", "ubs"],
+  ["Consulta de pré-natal ou do bebê", "ubs"],
+  ["Corte que não para de sangrar ou precisa de pontos", "upa"],
+  ["Febre alta que não baixa com o remédio orientado", "upa"],
+  ["Vômitos ou diarreia com muita fraqueza, boca seca e pouco xixi", "upa"],
+  ["Torci o pé e está muito inchado", "upa"],
+  ["Dor ou aperto forte no peito", "samu"],
+  ["Boca torta, fraqueza de um lado do corpo ou fala enrolada", "samu"],
+  ["Pessoa desmaiada ou que não acorda", "samu"],
+  ["Falta de ar forte", "samu"],
+  ["Pensamentos de tirar a própria vida", "samu", "Ligue 192 ou vá à UPA. Para conversar e receber apoio emocional, ligue 188 (CVV), a qualquer hora. Depois, procure a UBS ou o CAPS para acompanhamento."],
+  ["Gestante com sangramento ou perda de líquido", "mat", "Vá direto à maternidade de referência. Se não tiver como ir ou estiver muito mal, ligue 192."]
+];
+const TELEFONES = [
+  ["192", "SAMU – emergência médica"], ["193", "Bombeiros"], ["190", "Polícia Militar"],
+  ["188", "CVV – apoio emocional 24h"], ["136", "Disque Saúde (Ministério da Saúde)"],
+  ["180", "Central de Atendimento à Mulher"], ["100", "Direitos humanos, crianças e idosos"],
+  ["0800 722 6001", "Disque-Intoxicação (Anvisa)"]
+];
+
+/* Marcos do desenvolvimento – Caderneta da Criança (Ministério da Saúde) */
+const MARCOS = [
+  { m: 1,  rot: "1 mês", it: [["Social", "Observa um rosto"], ["Ouvir e falar", "Reage a barulhos"], ["Movimento", "De barriga para baixo, levanta um pouco a cabeça"], ["Postura", "De barriga para cima, braços e pernas dobrados e cabeça de lado"]] },
+  { m: 2,  rot: "2 meses", it: [["Social", "Sorri quando alguém conversa com ele"], ["Mãos", "Abre as mãos"], ["Ouvir e falar", "Faz sons (“gugu”)"], ["Movimento", "Mexe ativamente braços e pernas"]] },
+  { m: 4,  rot: "4 meses", it: [["Social", "Responde quando alguém brinca e conversa"], ["Mãos", "Segura objetos"], ["Ouvir e falar", "Faz sons e dá risadas"], ["Movimento", "De barriga para baixo, levanta a cabeça apoiando-se nos antebraços"]] },
+  { m: 6,  rot: "6 meses", it: [["Mãos", "Tenta pegar brinquedos"], ["Mãos", "Leva objetos à boca"], ["Ouvir e falar", "Vira a cabeça para procurar um som"], ["Movimento", "Muda de posição sozinho (rola)"]] },
+  { m: 9,  rot: "9 meses", it: [["Social", "Brinca de esconde-achou"], ["Mãos", "Passa objetos de uma mão para a outra"], ["Ouvir e falar", "Repete sílabas (“papa”, “mama”)"], ["Movimento", "Senta sem apoio"]] },
+  { m: 12, rot: "1 ano", it: [["Social", "Imita gestos, como dar tchau e bater palmas"], ["Mãos", "Faz pinça: pega coisas pequenas com o polegar e o indicador"], ["Ouvir e falar", "“Conversa” na sua própria língua (jargão)"], ["Movimento", "Anda com apoio"]] },
+  { m: 15, rot: "1 ano e 3 meses", it: [["Social", "Faz gestos quando alguém pede"], ["Mãos", "Coloca blocos dentro de uma caneca"], ["Ouvir e falar", "Fala uma palavra"], ["Movimento", "Anda sem apoio"]] },
+  { m: 18, rot: "1 ano e meio", it: [["Social", "Reconhece dois objetos quando você fala o nome"], ["Mãos", "Faz rabiscos"], ["Ouvir e falar", "Fala três palavras"], ["Movimento", "Anda para trás"]] },
+  { m: 24, rot: "2 anos", it: [["Social", "Tira alguma peça de roupa"], ["Mãos", "Faz torre com três blocos"], ["Ouvir e falar", "Aponta duas figuras quando você pede"], ["Movimento", "Chuta a bola"]] },
+  { m: 30, rot: "2 anos e meio", it: [["Social", "Veste-se com ajuda"], ["Mãos", "Faz torre com seis blocos"], ["Ouvir e falar", "Forma frases com duas palavras"], ["Movimento", "Pula com os dois pés"]] },
+  { m: 36, rot: "3 anos", it: [["Social", "Brinca com outras crianças"], ["Mãos", "Imita um traço reto de cima para baixo"], ["Ouvir e falar", "Entende duas ações (por exemplo, “quem come?”, “quem dorme?”)"], ["Movimento", "Arremessa a bola"]] },
+  { m: 42, rot: "3 anos e meio", it: [["Social", "Veste uma camiseta"], ["Mãos", "Mexe o polegar com a mão fechada"], ["Ouvir e falar", "Entende dois adjetivos (como grande e pequeno)"], ["Movimento", "Fica em um pé só por 1 segundo"]] },
+  { m: 48, rot: "4 anos", it: [["Social", "Junta cores iguais"], ["Mãos", "Copia um círculo"], ["Ouvir e falar", "Fala de um jeito que outras pessoas entendem"], ["Movimento", "Pula em um pé só"]] },
+  { m: 54, rot: "4 anos e meio", it: [["Social", "Veste-se sem ajuda"], ["Mãos", "Copia uma cruz"], ["Ouvir e falar", "Entende palavras como “em cima”, “embaixo”, “atrás” e “na frente”"], ["Movimento", "Fica em cada pé por 3 segundos"]] }
+];
+const ESTIMULOS = [
+  { ate: 6,  it: ["Converse olhando nos olhos, cante e sorria", "Com o bebê acordado e você por perto, deixe-o alguns minutos de barriga para baixo", "Mostre objetos coloridos e chocalhos", "Atenda o choro com carinho"] },
+  { ate: 12, it: ["Brinque de esconde-achou", "Diga o nome das pessoas e das coisas", "Ofereça objetos seguros para pegar, bater e passar de mão", "Deixe explorar o chão em lugar seguro", "Leia livros com figuras"] },
+  { ate: 24, it: ["Leia e conte histórias todos os dias", "Converse muito e dê nome a tudo", "Brincadeiras de encaixar, empilhar e rabiscar", "Deixe andar e explorar com segurança", "Evite telas antes dos 2 anos"] },
+  { ate: 48, it: ["Brincar com outras crianças e de faz de conta", "Desenhar, pintar e usar massinha", "Deixe tentar se vestir e comer sozinha", "Correr, pular e jogar bola", "Telas no máximo 1 hora por dia, com um adulto junto"] },
+  { ate: 99, it: ["Jogos com regras e contação de histórias", "Recortar com tesoura sem ponta", "Ajudar em tarefas simples da casa", "Brincar ao ar livre todos os dias"] }
+];
+
+/* Calendário educativo do pré-natal (semanas de gestação) */
+const CAL_PRENATAL = [
+  { de: 0,  ate: 12, t: "Início do pré-natal", d: "Primeira consulta até 12 semanas. Pegue a Caderneta da Gestante, faça os exames do início e os testes rápidos (HIV, sífilis, hepatites B e C). O ultrassom é pedido pela equipe." },
+  { de: 0,  ate: 28, t: "Consultas uma vez por mês", d: "Até 28 semanas, em geral uma consulta por mês. Consulta com dentista também faz parte." },
+  { de: 12, ate: 40, t: "Carbonato de cálcio", d: "Recomendado para todas as gestantes da 12ª semana até o parto, conforme a orientação da equipe. Tome longe do ferro (2 horas de intervalo)." },
+  { de: 20, ate: 40, t: "Vacina dTpa", d: "1 dose a partir de 20 semanas, em cada gestação. Protege o bebê contra a coqueluche." },
+  { de: 24, ate: 28, t: "Curva glicêmica", d: "Exame para diabetes da gestação, quando indicado pela equipe." },
+  { de: 28, ate: 40, t: "Vacina VSR", d: "1 dose a partir de 28 semanas. Protege o bebê contra a bronquiolite grave." },
+  { de: 28, ate: 36, t: "Consultas a cada 15 dias", d: "No 3º trimestre, as consultas ficam mais frequentes." },
+  { de: 28, ate: 34, t: "Exames do 3º trimestre", d: "Repetem-se exames de sangue, urina e testes rápidos." },
+  { de: 36, ate: 41, t: "Consultas toda semana", d: "Deixe a mala da maternidade pronta e confirme sua maternidade de referência." },
+  { de: 40, ate: 40, t: "Data provável do parto", d: "É uma estimativa. É comum nascer entre 37 e 41 semanas." },
+  { de: 41, ate: 41, t: "41 semanas", d: "Se o bebê ainda não nasceu, a equipe encaminha para avaliação na maternidade." }
+];
+
+{
+/* ===================== utilidades ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = (id, cls) => `<svg class="ico ${cls || ""}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("ubsd:" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("ubsd:" + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem("ubsd:" + k); } catch (e) {} }
+};
+const main = $("#conteudo");
+const TEMA = {}; TEMAS.forEach(t => { TEMA[t.id] = t; });
+const noIframe = (() => { try { return window.self === window.top; } catch (e) { return false; } })();
+
+/* datas (sempre ao meio-dia, para evitar erro de fuso) */
+const hoje = () => { const d = new Date(); d.setHours(12, 0, 0, 0); return d; };
+const parseData = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return null; const [a, m, d] = s.split("-").map(Number); const x = new Date(a, m - 1, d, 12); return x.getMonth() === m - 1 ? x : null; };
+const somaDias = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const difDias = (a, b) => Math.round((b - a) / 864e5);
+const fmt = d => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
+const fmtC = d => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "");
+const chaveDia = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+function toast(msg, ms) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), ms || 3800);
+}
+function confirmar(titulo, texto, ok) {
+  return new Promise(res => {
+    const m = $("#modal"); $("#modalT").textContent = titulo; $("#modalP").textContent = texto; $("#modalSim").textContent = ok || "Confirmar";
+    m.hidden = false; $("#modalNao").focus();
+    const fim = v => { m.hidden = true; $("#modalSim").onclick = $("#modalNao").onclick = null; res(v); };
+    $("#modalSim").onclick = () => fim(true); $("#modalNao").onclick = () => fim(false);
+  });
+}
+function imprimir() {
+  $$("details").forEach(d => { d.open = true; });
+  let ok = true;
+  try { window.print(); } catch (e) { ok = false; }
+  if (!noIframe || !ok) toast("Se a janela de impressão não abrir, use o menu do navegador e escolha “Imprimir” (no celular: Compartilhar › Imprimir).", 6500);
+}
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); toast("Copiado!"); }
+  catch (e) { toast("Não foi possível copiar automaticamente neste navegador."); }
+}
+function baixar(nome, txt, tipo) {
+  try {
+    const url = URL.createObjectURL(new Blob(["﻿" + txt], { type: tipo || "text/csv;charset=utf-8" }));
+    const a = document.createElement("a"); a.href = url; a.download = nome; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 800);
+    if (!noIframe) toast("Se o arquivo não baixar aqui, use o botão Copiar e cole em uma planilha.", 6000);
+  } catch (e) { toast("Download indisponível. Use o botão Copiar."); }
+}
+
+/* ===================== acessibilidade: letra e contraste ===================== */
+const html = document.documentElement;
+let fs = store.get("fs", 0);
+const aplicaFonte = () => { html.classList.remove("fs1", "fs2", "fs3"); if (fs) html.classList.add("fs" + fs); $("#bFonte").setAttribute("aria-label", fs === 3 ? "Voltar a letra ao tamanho normal" : "Aumentar o tamanho da letra"); $("#bFonte .aa").textContent = fs === 3 ? "A" : "A+"; };
+$("#bFonte").onclick = () => { fs = (fs + 1) % 4; store.set("fs", fs); aplicaFonte(); toast(["Letra normal", "Letra grande", "Letra maior", "Letra extra grande"][fs], 1800); };
+let hc = store.get("hc", false);
+const aplicaHC = () => { html.classList.toggle("hc", hc); $("#bContraste").setAttribute("aria-pressed", String(hc)); };
+$("#bContraste").onclick = () => { hc = !hc; store.set("hc", hc); aplicaHC(); };
+aplicaFonte(); aplicaHC();
+
+/* ===================== leitura em voz alta ===================== */
+const synth = window.speechSynthesis || null;
+let voz = null, partes = [], parteAt = 0, lendo = false, vel = 0;
+const VELS = [[1, "Normal"], [0.8, "Devagar"], [1.2, "Rápido"]];
+function escolheVoz() {
+  if (!synth) return;
+  const vs = synth.getVoices();
+  voz = vs.find(v => /pt[-_]BR/i.test(v.lang)) || vs.find(v => /^pt/i.test(v.lang)) || null;
+}
+if (synth) { escolheVoz(); if ("onvoiceschanged" in synth) synth.onvoiceschanged = escolheVoz; }
+function textoDe(el) {
+  const out = [];
+  $$("h1,h2,h3,p,li,legend,.say", el).forEach(n => {
+    if (n.closest(".no-read")) return;
+    if (n.tagName === "LI" && n.querySelector("li")) return;
+    const s = (n.classList.contains("say") ? Array.from(n.children).map(c => c.textContent).join(". ") : n.textContent).replace(/\s+/g, " ").trim();
+    if (s) out.push(/[.!?:]$/.test(s) ? s : s + ".");
+  });
+  return out.join(" ");
+}
+function falar(texto) {
+  if (!synth || typeof SpeechSynthesisUtterance === "undefined") { toast("Este navegador não tem leitura em voz alta. Tente o Chrome ou o Safari atualizados."); return; }
+  synth.cancel();
+  partes = [];
+  texto.replace(/([.!?;:])\s+/g, "$1|").split("|").forEach(p => {
+    p = p.trim(); if (!p) return;
+    while (p.length > 220) { let c = p.lastIndexOf(",", 220); if (c < 60) c = p.lastIndexOf(" ", 220); if (c < 1) c = 220; partes.push(p.slice(0, c + 1)); p = p.slice(c + 1).trim(); }
+    if (p) partes.push(p);
+  });
+  if (!partes.length) return;
+  parteAt = 0; lendo = true; $("#leitor").hidden = false; $("#lPausa").textContent = "Pausar"; proxima();
+}
+function proxima() {
+  if (!lendo) return;
+  if (parteAt >= partes.length) { pararLeitura(); return; }
+  const u = new SpeechSynthesisUtterance(partes[parteAt]);
+  u.lang = "pt-BR"; if (voz) u.voice = voz; u.rate = VELS[vel][0];
+  u.onend = () => { parteAt++; proxima(); };
+  u.onerror = () => { parteAt++; proxima(); };
+  synth.speak(u);
+}
+function pararLeitura() { lendo = false; if (synth) synth.cancel(); $("#leitor").hidden = true; }
+$("#lPara").onclick = pararLeitura;
+$("#lPausa").onclick = () => {
+  if (!synth) return;
+  if (synth.paused) { synth.resume(); $("#lPausa").textContent = "Pausar"; }
+  else { synth.pause(); $("#lPausa").textContent = "Continuar"; }
+};
+$("#lVel").onclick = () => { vel = (vel + 1) % VELS.length; $("#lVel").textContent = VELS[vel][1]; if (lendo) { synth.cancel(); proxima(); } };
+$("#bOuvir").onclick = () => { if (lendo) { pararLeitura(); return; } falar(textoDe(main)); };
+
+/* ===================== menu ===================== */
+const FERRAMENTAS = [
+  { id: "gestacao", nome: "Calculadora da gestação", icone: "i-calendario", cor: "#c2408e", curto: "Semanas de gravidez, data provável do parto e calendário do pré-natal" },
+  { id: "marcos", nome: "Marcos do desenvolvimento", icone: "i-passos", cor: "#d9692b", curto: "O que a criança costuma fazer em cada idade" },
+  { id: "remedios", nome: "Organizador de remédios", icone: "i-remedio", cor: "#5b4bc4", curto: "Seu quadro de horários, igual à receita" },
+  { id: "checklists", nome: "Checklists de cuidados", icone: "i-check", cor: "#1b7343", curto: "Listas para marcar: pés, pressão, casa segura e mais" },
+  { id: "quiz", nome: "Mitos e verdades", icone: "i-quiz", cor: "#b07b00", curto: "Teste o que você sabe, tema por tema" },
+  { id: "onde-ir", nome: "Para onde eu vou?", icone: "i-ambulancia", cor: "#b42318", curto: "UBS, UPA ou SAMU 192: escolha a situação" },
+  { id: "materiais", nome: "Materiais para imprimir", icone: "i-impressora", cor: "#0b57a4", curto: "Folhetos, tabelas e checklists em papel" },
+  { id: "avaliacao", nome: "Avalie o site", icone: "i-estrela", cor: "#8a3fb5", curto: "Questionário anônimo de 2 minutos" }
+];
+function itemMenu(id, nome, icone, cor) { return `<li><a href="#${id}" style="--c:${cor}">${ic(icone)}${esc(nome)}</a></li>`; }
+$("#menuLista").innerHTML =
+  `<h3>Início</h3><ul class="mlist">${itemMenu("inicio", "Página inicial", "i-casa", "#0b57a4")}</ul>` +
+  `<h3>Temas de saúde</h3><ul class="mlist">${TEMAS.map(t => itemMenu(t.id, t.nome, t.icone, t.cor)).join("")}</ul>` +
+  `<h3>Ferramentas</h3><ul class="mlist">${FERRAMENTAS.filter(f => f.id !== "onde-ir").map(f => itemMenu(f.id, f.nome, f.icone, f.cor)).join("")}</ul>` +
+  `<h3>Sobre</h3><ul class="mlist">${itemMenu("sobre", "Sobre o projeto e referências", "i-livro", "#4a5868")}${itemMenu("equipe", "Área da equipe da UBS", "i-equipe", "#4a5868")}</ul>`;
+const menu = $("#menu");
+const abreMenu = v => { menu.hidden = !v; $("#bMenu").setAttribute("aria-expanded", String(v)); if (v) $("#bFechaMenu").focus(); };
+$("#bMenu").onclick = () => abreMenu(menu.hidden);
+$("#bFechaMenu").onclick = () => abreMenu(false);
+menu.addEventListener("click", e => { if (e.target === menu || e.target.closest("a")) abreMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!menu.hidden) abreMenu(false); if (!$("#modal").hidden) $("#modalNao").click(); } });
+$("[data-skip]").addEventListener("click", e => { e.preventDefault(); main.focus(); });
+$("#rodapeRev").textContent = "Conteúdo revisado em " + CONFIG.revisao + ".";
+
+/* ===================== componentes ===================== */
+const crumb = nome => `<p class="crumb no-print"><a href="#inicio">Início</a> › ${esc(nome)}</p>`;
+const cabecalho = (nome, texto, icone, cor) => `<div class="thead" style="--c:${cor}"><div class="wrap"><div class="bub" aria-hidden="true">${ic(icone)}</div><div><h1>${esc(nome)}</h1><p>${texto}</p></div></div></div>`;
+const aviso = () => `<div class="note" style="margin-top:22px">${ic("i-info")}<p style="margin:0"><b>Conteúdo educativo.</b> Estas informações não substituem a consulta. Não fazemos diagnóstico nem indicamos tratamento individual. Siga sempre a orientação da sua equipe de saúde.</p></div>`;
+const listaRefs = refs => `<ul class="refs">${refs.map(r => `<li>${ic("i-livro")}${esc(r.t)} <a href="${esc(r.u)}" target="_blank" rel="noopener">Acessar</a></li>`).join("")}</ul>`;
+
+function alertaHTML(t) {
+  const a = t.alerta; if (!a) return "";
+  return `<section class="alert" id="alerta" aria-labelledby="alertaT"><h2 id="alertaT">${ic("i-alerta")}Sinais de alerta</h2><div class="cols">
+    <div class="col urg"><h3>${esc(a.urgTitulo || "Ligue 192 ou vá à UPA agora")}</h3><ul class="dots">${a.urg.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="col ubs"><h3>Procure a UBS logo (no mesmo dia, se possível)</h3><ul class="dots">${a.ubs.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+  </div></section>`;
+}
+function secaoHTML(s, i) {
+  return `<section class="sec" id="s-${i}"><header><h2>${esc(s.t)}</h2><button class="ibtn no-read no-print" type="button" data-act="ouvir-sec" aria-label="Ouvir: ${esc(s.t)}">${ic("i-som")}Ouvir</button></header>
+    <ul class="ticks">${s.itens.map(x => `<li>${ic("i-ok")}<span>${esc(x)}</span></li>`).join("")}</ul>
+    ${s.dica ? `<p class="tip"><b>Dica:</b> ${esc(s.dica)}</p>` : ""}
+    ${s.link ? `<p class="no-print" style="margin:14px 0 0"><a class="btn alt sm" href="#${s.link.rota}">${esc(s.link.txt)} ${ic("i-seta")}</a></p>` : ""}</section>`;
+}
+
+/* checklist */
+function checkHTML(c, cor) {
+  const st = store.get("ck:" + c.id, []);
+  const n = c.itens.filter((_, i) => st[i]).length;
+  return `<div class="check" data-ck="${c.id}" style="--c:${cor}"><h3>${ic("i-check")}${esc(c.t)}</h3>
+    <p class="count no-print no-read" aria-live="polite">${n} de ${c.itens.length} marcados</p>
+    ${c.itens.map((x, i) => `<label><input type="checkbox" data-i="${i}" ${st[i] ? "checked" : ""}><span>${esc(x)}</span></label>`).join("")}
+    <p class="no-print" style="margin:10px 0 0"><button class="btn soft sm" type="button" data-act="ck-limpa">Desmarcar tudo</button></p></div>`;
+}
+function ligaChecks(raiz) {
+  $$("[data-ck]", raiz).forEach(box => {
+    const id = box.dataset.ck, tot = $$("input", box).length;
+    const atualiza = () => { const st = $$("input", box).map(i => i.checked); store.set("ck:" + id, st); $(".count", box).textContent = `${st.filter(Boolean).length} de ${tot} marcados`; };
+    box.addEventListener("change", atualiza);
+    $("[data-act=ck-limpa]", box).onclick = () => { $$("input", box).forEach(i => { i.checked = false; }); atualiza(); };
+  });
+}
+
+/* mitos e verdades */
+function montaQuiz(el, itens, cor) {
+  let i = 0, acertos = 0;
+  el.style.setProperty("--c", cor);
+  const desenha = () => {
+    if (i >= itens.length) {
+      const msg = acertos === itens.length ? "Excelente! Você acertou tudo." : acertos >= itens.length / 2 ? "Muito bem! Revise as explicações para aprender ainda mais." : "Que bom que você testou! Leia o conteúdo do tema e tente de novo.";
+      el.innerHTML = `<div class="score"><p class="muted" style="margin:0">Você acertou</p><b>${acertos} de ${itens.length}</b><p>${msg}</p><button class="btn" type="button" data-q="re">Fazer de novo</button></div>`;
+      $("[data-q=re]", el).onclick = () => { i = 0; acertos = 0; desenha(); };
+      return;
+    }
+    const it = itens[i];
+    el.innerHTML = `<div class="prog"><span>Pergunta ${i + 1} de ${itens.length}</span><span>Acertos: ${acertos}</span></div>
+      <div class="bar"><i style="width:${(i / itens.length) * 100}%"></i></div>
+      <p class="q">${esc(it.q)}</p>
+      <div class="mv"><button type="button" class="m" data-r="0">${ic("i-fechar")}Mito</button><button type="button" class="v" data-r="1">${ic("i-ok")}Verdade</button></div>
+      <div class="fbw" aria-live="polite"></div>
+      <p style="margin:12px 0 0"><button class="ibtn" type="button" data-q="ouvir">${ic("i-som")}Ouvir a frase</button></p>`;
+    $("[data-q=ouvir]", el).onclick = () => falar(it.q + " É mito ou verdade?");
+    $$(".mv button", el).forEach(b => b.onclick = () => {
+      const resp = b.dataset.r === "1", certo = resp === it.v;
+      if (certo) acertos++;
+      $$(".mv button", el).forEach(x => { x.disabled = true; x.style.opacity = x === b ? "1" : ".45"; });
+      $(".fbw", el).innerHTML = `<div class="fb ${certo ? "ok" : "no"}"><b>${certo ? "Você acertou!" : "Não foi dessa vez."} É ${it.v ? "VERDADE" : "MITO"}.</b>${esc(it.e)}</div>
+        <p style="margin:12px 0 0"><button class="btn" type="button" data-q="prox">${i + 1 < itens.length ? "Próxima pergunta" : "Ver resultado"} ${ic("i-seta")}</button></p>`;
+      $("[data-q=prox]", el).onclick = () => { i++; desenha(); $(".q", el) && $(".q", el).focus && el.scrollIntoView({ block: "nearest" }); };
+      $("[data-q=prox]", el).focus();
+    });
+  };
+  desenha();
+}
+
+/* respiração guiada */
+function respiracaoHTML() {
+  return `<section class="sec no-read" id="respirar"><header><h2>Respire comigo</h2></header>
+    <p>Um exercício simples para momentos de ansiedade: inspire pelo nariz contando até 4 e solte o ar devagar pela boca contando até 6. Repita por 1 a 2 minutos.</p>
+    <div class="breath"><div class="orb" id="orb"></div><b id="orbTxt" aria-live="polite">Pronto para começar?</b>
+    <div class="row"><button class="btn" type="button" id="orbGo">Começar</button><button class="btn soft" type="button" id="orbStop">Parar</button></div></div></section>`;
+}
+function ligaRespiracao() {
+  const orb = $("#orb"); if (!orb) return;
+  let tm = null, ciclos = 0;
+  const para = () => { clearTimeout(tm); tm = null; orb.className = "orb"; $("#orbTxt").textContent = ciclos ? "Muito bem. Como você está se sentindo?" : "Pronto para começar?"; };
+  const ciclo = () => {
+    if (ciclos >= 10) { para(); return; }
+    orb.className = "orb in"; $("#orbTxt").textContent = "Inspire… 1, 2, 3, 4";
+    tm = setTimeout(() => { orb.className = "orb out"; $("#orbTxt").textContent = "Solte o ar devagar… 1 a 6"; tm = setTimeout(() => { ciclos++; ciclo(); }, 6000); }, 4000);
+  };
+  $("#orbGo").onclick = () => { if (tm) return; ciclos = 0; ciclo(); };
+  $("#orbStop").onclick = para;
+  rotaLimpa.push(para);
+}
+
+/* ===================== páginas ===================== */
+const cena = `<svg class="scene" viewBox="0 0 520 380" role="img" aria-label="Ilustração: a Unidade Básica de Saúde do bairro, com uma família chegando">
+<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f8"/><stop offset="1" stop-color="#f4f8fc"/></linearGradient>
+<linearGradient id="fach" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eaf0f6"/></linearGradient></defs>
+<rect width="520" height="380" rx="28" fill="url(#ceu)"/>
+<circle cx="432" cy="74" r="52" fill="#f2b705" opacity=".18"/><circle cx="432" cy="74" r="32" fill="#f2b705"/>
+<g fill="#fff"><ellipse cx="112" cy="70" rx="44" ry="14"/><ellipse cx="140" cy="60" rx="28" ry="16"/><ellipse cx="330" cy="46" rx="34" ry="11"/></g>
+<path d="M0 300 C120 262 230 290 330 274 C420 260 470 268 520 260 V352 a28 28 0 0 1 -28 28 H28 a28 28 0 0 1 -28 -28z" fill="#cfe8d5"/>
+<path d="M0 330 C140 306 300 330 520 300 V352 a28 28 0 0 1 -28 28 H28 a28 28 0 0 1 -28 -28z" fill="#b5dcc0"/>
+<ellipse cx="282" cy="306" rx="150" ry="12" fill="#0b2a4a" opacity=".12"/>
+<rect x="150" y="150" width="264" height="152" rx="6" fill="url(#fach)"/>
+<rect x="392" y="150" width="22" height="152" fill="#d7e1ec"/>
+<rect x="138" y="124" width="288" height="34" rx="8" fill="#0b57a4"/><rect x="138" y="152" width="288" height="6" fill="#083f78"/>
+<rect x="232" y="88" width="100" height="44" rx="10" fill="#fff" stroke="#0b57a4" stroke-width="4"/>
+<path d="M248 103h6v-6h8v6h6v8h-6v6h-8v-6h-6z" fill="#e4572e"/>
+<text x="304" y="118" text-anchor="middle" font-family="Atkinson Hyperlegible,Arial,sans-serif" font-weight="700" font-size="22" fill="#0b57a4">UBS</text>
+<g fill="#dbeafe" stroke="#9db8d6" stroke-width="3"><rect x="170" y="178" width="54" height="40" rx="5"/><rect x="340" y="178" width="54" height="40" rx="5"/><rect x="170" y="236" width="54" height="40" rx="5"/><rect x="340" y="236" width="54" height="40" rx="5"/></g>
+<path d="M175 184h20M345 184h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<rect x="246" y="208" width="72" height="94" rx="6" fill="#0b57a4"/><rect x="254" y="216" width="25" height="78" rx="3" fill="#7fb0e6"/><rect x="285" y="216" width="25" height="78" rx="3" fill="#7fb0e6"/>
+<path d="M236 202h92l-8 -14h-76z" fill="#f2b705"/>
+<path d="M258 302h48l14 40h-76z" fill="#eef2f6"/>
+<rect x="74" y="210" width="12" height="86" rx="5" fill="#8a5a2b"/>
+<circle cx="80" cy="196" r="40" fill="#5fae78"/><circle cx="58" cy="214" r="26" fill="#4f9d68"/><circle cx="104" cy="212" r="28" fill="#6dbb85"/><circle cx="92" cy="182" r="12" fill="#8fd0a3" opacity=".7"/>
+<g transform="translate(160 236)"><ellipse cx="18" cy="104" rx="26" ry="6" fill="#0b2a4a" opacity=".12"/>
+<circle cx="18" cy="8" r="13" fill="#8d5a3b"/><path d="M5 4a13 13 0 0 1 26 0c-4-5-10-7-13-7S9-1 5 4z" fill="#2b1d16"/>
+<rect x="2" y="22" width="32" height="46" rx="14" fill="#e4572e"/><path d="M8 66l-4 36M28 66l4 36" stroke="#1d3557" stroke-width="9" stroke-linecap="round"/>
+<path d="M32 34l18 22" stroke="#8d5a3b" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(206 272)"><ellipse cx="12" cy="68" rx="18" ry="5" fill="#0b2a4a" opacity=".12"/>
+<circle cx="12" cy="6" r="10" fill="#c58b62"/><path d="M2 4a10 10 0 0 1 20 0c-3-4-7-5-10-5S5 0 2 4z" fill="#3a2516"/>
+<rect x="0" y="16" width="24" height="30" rx="10" fill="#f2b705"/><path d="M6 44l-2 22M18 44l2 22" stroke="#0b57a4" stroke-width="7" stroke-linecap="round"/>
+<path d="M2 24l-6 12" stroke="#c58b62" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(424 196)"><circle r="26" fill="#fff" stroke="#c2334d" stroke-width="3"/><path d="M0 12s-14-8.4-14-18a7.6 7.6 0 0 1 14-4.4A7.6 7.6 0 0 1 14 -6C14 3.6 0 12 0 12z" fill="#c2334d"/></g>
+</svg>`;
+
+function tile(id, nome, curto, icone, cor) {
+  return `<a class="tile" href="#${id}" style="--c:${cor}"><span class="bub" aria-hidden="true">${ic(icone)}</span><span class="say"><b>${esc(nome)}</b><small>${esc(curto)}</small></span></a>`;
+}
+function infoUBS() {
+  const f = [["Unidade", CONFIG.nomeUBS], ["Endereço", CONFIG.endereco], ["Horário", CONFIG.horario], ["Telefone", CONFIG.telefone], ["WhatsApp", CONFIG.whatsapp], ["UPA de referência", CONFIG.upaReferencia], ["Maternidade de referência", CONFIG.maternidadeReferencia], ["CAPS de referência", CONFIG.capsReferencia]].filter(x => x[1]);
+  if (!f.length) return `<p>Pergunte na recepção o endereço, o horário de funcionamento e o telefone da sua UBS, e qual é a UPA, a maternidade e o CAPS de referência do seu bairro.</p>`;
+  return `<ul class="dots" style="--c:#0b57a4">${f.map(x => `<li><b>${esc(x[0])}:</b> ${esc(x[1])}</li>`).join("")}</ul>`;
+}
+const telefonesHTML = () => `<ul class="phones">${TELEFONES.map(t => `<li><a href="tel:${t[0].replace(/\s/g, "")}"><b>${t[0]}</b></a> <span>${esc(t[1])}</span></li>`).join("")}</ul>`;
+
+/* índice de busca */
+const INDICE = [];
+TEMAS.forEach(t => {
+  INDICE.push({ rota: t.id, titulo: t.nome, txt: t.curto + " " + t.resumo, sec: null });
+  t.secoes.forEach((s, i) => s.itens.forEach(x => INDICE.push({ rota: t.id, titulo: t.nome + " › " + s.t, txt: x, sec: i })));
+  if (t.alerta) [...t.alerta.urg, ...t.alerta.ubs].forEach(x => INDICE.push({ rota: t.id, titulo: t.nome + " › Sinais de alerta", txt: x, sec: "alerta" }));
+});
+FERRAMENTAS.forEach(f => INDICE.push({ rota: f.id, titulo: f.nome, txt: f.curto, sec: null }));
+INDICE.forEach(x => { x.n = norm(x.titulo + " " + x.txt); });
+let rolarPara = null;
+
+function pgInicio() {
+  main.innerHTML = `<section class="hero"><div class="wrap">
+    <div><h1><span>UBS Digital</span>Cuidando da sua saúde</h1>
+    <p class="lead">Informações simples e confiáveis da sua Unidade Básica de Saúde. Escolha um tema ou pesquise abaixo.</p>
+    <div class="search no-read" role="search">${ic("i-busca")}<input id="busca" type="search" aria-label="Pesquisar no site" placeholder="O que você procura? Ex.: insulina, vacina, febre" autocomplete="off"></div>
+    <ul class="results no-read" id="resultados" aria-live="polite"></ul></div>
+    <div>${cena}</div></div></section>
+  <section class="band"><div class="wrap"><div class="secthead"><h2>Temas de saúde</h2><p>Toque em um tema para ler, ouvir ou imprimir.</p></div>
+    <div class="grid">${TEMAS.map(t => tile(t.id, t.nome, t.curto, t.icone, t.cor)).join("")}</div></div></section>
+  <section class="band" style="background:var(--paper)"><div class="wrap"><div class="secthead"><h2>Ferramentas</h2><p>Funcionam aqui mesmo, sem cadastro.</p></div>
+    <div class="grid">${FERRAMENTAS.map(f => tile(f.id, f.nome, f.curto, f.icone, f.cor)).join("")}</div></div></section>
+  <section class="band"><div class="wrap two">
+    <div class="box"><h2 style="display:flex;gap:10px;align-items:center">${ic("i-casa")}${esc(CONFIG.nomeUBS || "Sua UBS")}</h2>${infoUBS()}</div>
+    <div class="box"><h2 style="display:flex;gap:10px;align-items:center">${ic("i-telefone")}Telefones úteis</h2>${telefonesHTML()}</div>
+  </div><div class="wrap">${aviso()}</div></section>`;
+  const inp = $("#busca"), out = $("#resultados");
+  inp.addEventListener("input", () => {
+    const q = norm(inp.value.trim()); if (q.length < 3) { out.innerHTML = ""; return; }
+    const ps = q.split(/\s+/).filter(Boolean);
+    const r = INDICE.filter(x => ps.every(p => x.n.includes(p))).slice(0, 8);
+    out.innerHTML = r.length ? r.map(x => `<li><a href="#${x.rota}" data-sec="${x.sec == null ? "" : x.sec}"><b>${esc(x.titulo)}</b><small>${esc(x.txt.length > 120 ? x.txt.slice(0, 117) + "…" : x.txt)}</small></a></li>`).join("")
+      : `<li class="muted">Nada encontrado. Tente outra palavra ou escolha um tema abaixo.</li>`;
+  });
+  out.addEventListener("click", e => { const a = e.target.closest("a[data-sec]"); if (a && a.dataset.sec !== "") rolarPara = a.dataset.sec === "alerta" ? "alerta" : "s-" + a.dataset.sec; });
+}
+
+function pgTema(t) {
+  const temQuiz = t.quiz && t.quiz.length, temCk = t.checklists && t.checklists.length;
+  const chips = [...t.secoes.map((s, i) => [`s-${i}`, s.t])];
+  if (t.alerta) chips.unshift(["alerta", "Sinais de alerta"]);
+  if (t.especial === "servicos") chips.unshift(["servicos", "UBS, UPA ou SAMU?"], ["situacoes", "Para onde eu vou?"], ["avc", "Sinais de AVC"]);
+  if (t.respiracao) chips.push(["respirar", "Respire comigo"]);
+  if (temCk || temQuiz) chips.push(["pratica", temQuiz ? "Mitos e verdades" : "Checklist"]);
+  chips.push(["refs", "Referências"]);
+  main.innerHTML = `<div class="wrap">${crumb(t.nome)}</div>${cabecalho(t.nome, esc(t.resumo), t.icone, t.cor)}
+  <div class="wrap" style="--c:${t.cor}">
+    <div class="actions no-print">
+      <button class="btn" type="button" data-act="ouvir">${ic("i-som")}Ouvir esta página</button>
+      <a class="btn alt" href="#folheto-${t.id}">${ic("i-impressora")}Versão para imprimir</a>
+    </div>
+    <nav class="chips no-print" aria-label="Partes desta página">${chips.map(c => `<button class="chip" type="button" data-jump="${c[0]}">${esc(c[1])}</button>`).join("")}</nav>
+    ${t.especial === "servicos" ? servicosHTML() : ""}
+    ${alertaHTML(t)}
+    <div class="secs">${t.secoes.map(secaoHTML).join("")}${t.respiracao ? respiracaoHTML() : ""}</div>
+    ${temCk || temQuiz ? `<section id="pratica" class="band" style="padding-bottom:0"><h2>Pratique</h2><div class="two">
+      ${temQuiz ? `<div><h3 style="display:flex;gap:8px;align-items:center">${ic("i-quiz")}Mitos e verdades</h3><div class="quiz no-read" id="quizTema"></div></div>` : ""}
+      ${temCk ? `<div style="display:grid;gap:16px">${t.checklists.map(c => checkHTML(c, t.cor)).join("")}</div>` : ""}
+    </div></section>` : ""}
+    <section id="refs" class="band no-read" style="padding-bottom:0"><h2>Referências</h2>${listaRefs(t.refs)}</section>
+    ${aviso()}
+  </div>`;
+  if (temQuiz) montaQuiz($("#quizTema"), t.quiz, t.cor);
+  ligaChecks(main);
+  if (t.respiracao) ligaRespiracao();
+  if (t.especial === "servicos") ligaServicos();
+}
+
+function servicosHTML() {
+  const ref = [["UPA", CONFIG.upaReferencia], ["Maternidade", CONFIG.maternidadeReferencia]].filter(x => x[1]);
+  return `<section id="servicos" class="band" style="padding-top:8px"><h2>UBS, UPA ou SAMU?</h2>
+    <div class="svc">${SERVICOS.map(s => `<div class="card" style="--sc:${s.cor}"><h3>${ic(s.icone)}${esc(s.nome)}</h3><p class="sub">${esc(s.sub)}</p><ul class="dots" style="--c:${s.cor}">${s.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${s.id === "samu" ? `<p style="margin:12px 0 0"><a class="btn red" href="tel:192">${ic("i-telefone")}Ligar 192</a></p>` : ""}</div>`).join("")}</div>
+    ${ref.length ? `<p class="tip" style="--c:#0b57a4">${ref.map(x => `<b>${esc(x[0])} de referência:</b> ${esc(x[1])}`).join("<br>")}</p>` : ""}
+  </section>
+  <section id="situacoes" class="sec no-read" style="--c:#0b57a4"><header><h2>Para onde eu vou?</h2></header><p>Toque na situação para ver onde procurar ajuda. São exemplos: em caso de dúvida numa emergência, ligue 192.</p>
+    <ul class="pick">${SITUACOES.map((s, i) => `<li><button type="button" data-sit="${i}" aria-expanded="false">${esc(s[0])}${ic("i-seta")}</button><div class="ans" hidden></div></li>`).join("")}</ul></section>
+  <section id="avc" class="sec" style="--c:#b42318;margin-top:16px"><header><h2>Sinais de AVC: lembre do “SAMU”</h2></header>
+    <p>O AVC (derrame) precisa de atendimento o mais rápido possível. Anote a hora em que os sintomas começaram.</p>
+    <ul class="samu"><li><b>S</b> Sorriso: peça para sorrir. A boca ficou torta?</li><li><b>A</b> Abraço: peça para levantar os dois braços. Um deles cai?</li><li><b>M</b> Música: peça para cantar ou repetir uma frase. A fala está enrolada?</li><li><b>U</b> Urgente: se tiver qualquer um desses sinais, ligue 192 na hora.</li></ul></section>`;
+}
+function ligaServicos() {
+  const NOMES = { ubs: ["Procure a UBS", "#1b7343", "É um cuidado que a UBS faz perto da sua casa."], upa: ["Vá à UPA 24h", "#b26a00", "Precisa de atendimento hoje. Se a UBS estiver aberta e o caso for leve, ela também pode atender."], samu: ["Ligue 192 (SAMU)", "#b42318", "É uma emergência. Ligue 192 agora."], mat: ["Vá à maternidade", "#c2408e", ""] };
+  $$("[data-sit]").forEach(b => b.onclick = () => {
+    const s = SITUACOES[+b.dataset.sit], n = NOMES[s[1]], ans = b.nextElementSibling, abre = ans.hidden;
+    ans.hidden = !abre; b.setAttribute("aria-expanded", String(abre));
+    ans.style.background = `color-mix(in srgb, ${n[1]} 12%, var(--bg))`; ans.style.border = `2px solid ${n[1]}`;
+    ans.innerHTML = `<b style="color:${n[1]};font-size:1.15rem">${n[0]}</b><br>${esc(s[2] || n[2])}`;
+  });
+}
+
+/* folheto para imprimir */
+function pgFolheto(t) {
+  const ck = (t.checklists || []).map(c => `<div class="check" style="--c:${t.cor}"><h3>${esc(c.t)}</h3>${c.itens.map(x => `<label><input type="checkbox"><span>${esc(x)}</span></label>`).join("")}</div>`).join("");
+  main.innerHTML = `<div class="wrap" style="--c:${t.cor}">
+    <div class="actions no-print"><button class="btn" type="button" data-act="print">${ic("i-impressora")}Imprimir</button><a class="btn alt" href="#${t.id}">${ic("i-voltar")}Voltar ao tema</a></div>
+    <p class="note no-print">${ic("i-info")}<span>Esta é a versão para imprimir ou salvar em PDF. Na impressão, os botões e menus não aparecem.</span></p>
+    <div style="display:flex;gap:12px;align-items:center;margin:18px 0 6px"><svg class="logo" style="width:40px;height:40px" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b57a4"/><path d="M32 50s-16-9.6-16-22a9 9 0 0 1 16-5.6A9 9 0 0 1 48 28c0 12.4-16 22-16 22z" fill="#fff"/></svg><b>UBS Digital – Cuidando da sua saúde${CONFIG.nomeUBS ? " · " + esc(CONFIG.nomeUBS) : ""}</b></div>
+    <h1 style="color:${t.cor};margin-top:8px">${esc(t.nome)}</h1><p style="font-size:1.1rem">${esc(t.resumo)}</p>
+    ${t.especial === "servicos" ? `<div class="svc">${SERVICOS.map(s => `<div class="card" style="--sc:${s.cor}"><h3>${esc(s.nome)}</h3><p class="sub">${esc(s.sub)}</p><ul class="dots">${s.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>` : ""}
+    ${alertaHTML(t)}
+    <div class="two">${t.secoes.map(s => `<section class="sec"><h2>${esc(s.t)}</h2><ul class="dots">${s.itens.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${s.dica ? `<p class="tip">${esc(s.dica)}</p>` : ""}</section>`).join("")}</div>
+    ${ck ? `<div class="two" style="margin-top:16px">${ck}</div>` : ""}
+    <h2 style="margin-top:20px;font-size:1.1rem">Referências</h2>${listaRefs(t.refs)}
+    ${aviso()}<p class="muted" style="margin-top:10px;font-size:.9rem">${esc(CONFIG.autoria)}. Revisado em ${esc(CONFIG.revisao)}.${CONFIG.siteURL ? " Site: " + esc(CONFIG.siteURL) : ""}</p></div>`;
+}
+
+/* calculadora da gestação */
+function pgGestacao() {
+  const cor = "#c2408e";
+  main.innerHTML = `<div class="wrap">${crumb("Calculadora da gestação")}</div>${cabecalho("Calculadora da gestação", "Descubra quantas semanas de gravidez você tem, a data provável do parto e o que acontece em cada fase do pré-natal.", "i-calendario", cor)}
+  <div class="wrap" style="--c:${cor}">
+    <div class="two" style="margin-top:20px">
+      <form class="box no-read" id="fGest" novalidate>
+        <fieldset><legend>Calcular a partir de:</legend><div class="seg">
+          <label><input type="radio" name="modo" value="dum" checked><span>Última menstruação</span></label>
+          <label><input type="radio" name="modo" value="usg"><span>Ultrassom</span></label></div></fieldset>
+        <div id="gDum"><div class="field"><label for="dum">Primeiro dia da última menstruação (DUM)</label><input type="date" id="dum"><small>É o dia em que começou a última menstruação.</small></div></div>
+        <div id="gUsg" hidden>
+          <div class="field"><label for="usgData">Data do ultrassom</label><input type="date" id="usgData"><small>De preferência o primeiro ultrassom da gestação.</small></div>
+          <div class="row"><div class="field" style="flex:1"><label for="usgSem">Semanas no exame</label><input type="number" id="usgSem" min="4" max="42" inputmode="numeric"></div>
+          <div class="field" style="flex:1"><label for="usgDias">Dias</label><input type="number" id="usgDias" min="0" max="6" value="0" inputmode="numeric"></div></div>
+        </div>
+        <p id="gErro" class="fb no" hidden></p>
+        <div class="row"><button class="btn" type="submit">Calcular</button><button class="btn soft" type="button" id="gLimpa">Limpar</button></div>
+        <p class="muted" style="margin:14px 0 0;font-size:.95rem">As datas não são salvas nem enviadas. O resultado é uma estimativa educativa: a idade da gestação usada no seu pré-natal é a que a equipe registra na Caderneta da Gestante.</p>
+      </form>
+      <div id="gRes"><div class="result"><p class="big" style="font-size:2rem">Seu resultado aparece aqui</p><p style="margin:0">Preencha a data ao lado e toque em <b>Calcular</b>. Você verá as semanas de gestação, a data provável do parto e o calendário do pré-natal com as datas de cada etapa.</p></div></div>
+    </div>
+    <section id="gCal" class="band" style="padding-bottom:0"></section>
+    ${aviso()}
+  </div>`;
+  const f = $("#fGest");
+  f.addEventListener("change", e => { if (e.target.name === "modo") { const u = e.target.value === "usg"; $("#gDum").hidden = u; $("#gUsg").hidden = !u; } });
+  $("#gLimpa").onclick = () => { f.reset(); $("#gDum").hidden = false; $("#gUsg").hidden = true; $("#gErro").hidden = true; pgGestacaoVazio(); };
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const erro = m => { const p = $("#gErro"); p.textContent = m; p.hidden = false; };
+    $("#gErro").hidden = true;
+    const modo = f.modo.value, h = hoje();
+    let base;
+    if (modo === "dum") { base = parseData($("#dum").value); if (!base) return erro("Escolha a data do primeiro dia da última menstruação."); }
+    else {
+      const du = parseData($("#usgData").value), s = parseInt($("#usgSem").value, 10), d = parseInt($("#usgDias").value || "0", 10);
+      if (!du) return erro("Escolha a data do ultrassom.");
+      if (!(s >= 4 && s <= 42)) return erro("Digite as semanas que aparecem no laudo do ultrassom (entre 4 e 42).");
+      if (!(d >= 0 && d <= 6)) return erro("Os dias devem ser de 0 a 6.");
+      if (du > h) return erro("A data do ultrassom não pode ser no futuro.");
+      base = somaDias(du, -(s * 7 + d));
+    }
+    const ig = difDias(base, h);
+    if (ig < 0) return erro("Essa data está no futuro. Confira o dia, o mês e o ano.");
+    if (ig > 44 * 7) return erro("Essa data dá mais de 44 semanas. Confira o dia, o mês e o ano.");
+    mostraGestacao(base, ig);
+  });
+}
+function pgGestacaoVazio() { $("#gRes").innerHTML = `<div class="result"><p class="big" style="font-size:2rem">Seu resultado aparece aqui</p><p style="margin:0">Preencha a data e toque em <b>Calcular</b>.</p></div>`; $("#gCal").innerHTML = ""; }
+function mostraGestacao(base, ig) {
+  const sem = Math.floor(ig / 7), dias = ig % 7, dpp = somaDias(base, 280);
+  const tri = sem < 14 ? "1º trimestre" : sem < 28 ? "2º trimestre" : "3º trimestre";
+  const falta = 280 - ig;
+  const faltaTxt = falta > 0 ? `Faltam cerca de ${Math.floor(falta / 7)} semanas${falta % 7 ? " e " + (falta % 7) + " dia" + (falta % 7 > 1 ? "s" : "") : ""} para a data provável.` : falta === 0 ? "Hoje é a data provável do parto." : "A data provável já passou. Mantenha contato com a equipe e a maternidade.";
+  const pos = w => Math.min(100, (w / 42) * 100);
+  $("#gRes").innerHTML = `<div class="result" aria-live="polite">
+    <p class="muted" style="margin:0;font-weight:700">Hoje você está com</p>
+    <p class="big">${sem} semana${sem === 1 ? "" : "s"}${dias ? ` e ${dias} dia${dias > 1 ? "s" : ""}` : ""}</p>
+    <p style="margin:6px 0 0">${tri} da gestação. ${faltaTxt}</p>
+    <div class="track" aria-hidden="true"><i style="width:${pos(ig / 7)}%"></i><em style="left:${pos(14)}%"></em><em style="left:${pos(28)}%"></em><em style="left:${pos(40)}%"></em>
+      <span style="left:${pos(7)}%">1º tri</span><span style="left:${pos(21)}%">2º tri</span><span style="left:${pos(34)}%">3º tri</span><span style="left:${pos(40)}%">40 sem</span></div>
+    <div class="kv"><div><small>Data provável do parto</small><b>${fmt(dpp)}</b></div><div><small>Início da contagem (DUM)</small><b>${fmt(base)}</b></div><div><small>Período comum de nascimento</small><b>${fmtC(somaDias(base, 259))} a ${fmtC(somaDias(base, 293))}</b></div></div>
+  </div>`;
+  const itens = CAL_PRENATAL.map(c => {
+    const ini = somaDias(base, c.de * 7), fim = c.ate === c.de ? ini : somaDias(base, c.ate * 7 + 6);
+    const st = ig < c.de * 7 ? "next" : ig <= (c.ate === c.de ? c.de * 7 + 6 : c.ate * 7 + 6) ? "now" : "past";
+    const tag = { next: "Em breve", now: "Agora", past: "Já passou" }[st];
+    const per = c.de === 0 ? `até ${c.ate} sem` : c.de === c.ate ? `${c.de} sem` : `${c.de} a ${c.ate} sem`;
+    const datas = c.de === c.ate ? fmtC(ini) : c.de === 0 ? `até ${fmtC(fim)}` : `${fmtC(ini)} a ${fmtC(fim)}`;
+    return `<li><div class="when">${per} <small>${datas}</small></div> <div><b>${esc(c.t)} <span class="tag ${st}">${tag}</span></b> ${esc(c.d)}${st === "past" && /Vacina|Início|Exames|Curva/.test(c.t) ? ` <i class="muted">Se ainda não fez, fale com a equipe.</i>` : ""}</div></li>`;
+  }).join("");
+  $("#gCal").innerHTML = `<div class="secthead"><h2>Calendário do seu pré-natal</h2><button class="btn alt sm no-print" type="button" data-act="print">${ic("i-impressora")}Imprimir calendário</button></div>
+    <p class="muted">Datas calculadas a partir de ${fmt(base)}. A equipe pode ajustar o calendário conforme a sua gestação. Gripe e covid-19: vacine-se conforme as campanhas do ano.</p>
+    <ul class="timeline">${itens}</ul>
+    <p style="margin-top:16px" class="no-print"><a class="btn alt sm" href="#prenatal">Ler tudo sobre pré-natal ${ic("i-seta")}</a> <a class="btn alt sm" href="#prenatal" data-sec="alerta" id="lnkAlertaPN">Ver sinais de alerta ${ic("i-seta")}</a></p>`;
+  $("#lnkAlertaPN").addEventListener("click", () => { rolarPara = "alerta"; });
+  if (window.innerWidth < 760) $("#gRes").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* marcos do desenvolvimento */
+function pgMarcos() {
+  const cor = "#d9692b";
+  main.innerHTML = `<div class="wrap">${crumb("Marcos do desenvolvimento")}</div>${cabecalho("Marcos do desenvolvimento", "Veja o que a maioria das crianças já consegue fazer em cada idade, segundo a Caderneta da Criança do Ministério da Saúde.", "i-passos", cor)}
+  <div class="wrap" style="--c:${cor}">
+    <div class="box no-read" style="margin-top:20px">
+      <div class="field"><span class="lbl">Escolha a idade da criança</span>
+      <div class="chips" style="flex-wrap:wrap;overflow:visible">${MARCOS.map((m, i) => `<button class="chip" type="button" data-m="${i}" aria-pressed="false">${esc(m.rot)}</button>`).join("")}</div></div>
+      <div class="row" style="align-items:end"><div class="field" style="flex:1;margin:0"><label for="nasc">Ou informe a data de nascimento</label><input type="date" id="nasc"></div><button class="btn" type="button" id="bNasc">Ver marcos</button></div>
+      <p class="muted" style="margin:10px 0 0;font-size:.95rem">A data não é salva. Bebê prematuro: até 2 anos, a equipe usa a idade corrigida.</p>
+    </div>
+    <div id="mRes" style="margin-top:18px"></div>
+    <section class="alert" style="margin-top:22px"><h2>${ic("i-alerta")}Quando conversar com a equipe</h2><div class="cols"><div class="col ubs"><ul class="dots">
+      <li>A criança ainda não faz um ou mais marcos da idade dela.</li><li>Perdeu habilidades que já tinha, como parar de falar palavras que falava.</li>
+      <li>Não olha nos olhos, não sorri para as pessoas ou não atende pelo nome.</li><li>Você tem qualquer preocupação: quanto antes avaliar, melhor.</li></ul></div></div></section>
+    <p class="tip" style="margin-top:16px">Cada criança tem seu ritmo. Estes marcos ajudam a acompanhar, mas quem avalia o desenvolvimento é a equipe de saúde, na consulta de puericultura. Leve sempre a Caderneta da Criança.</p>
+    <section class="band" style="padding-bottom:0"><h2>Referências</h2>${listaRefs([{ t: "Ministério da Saúde. Caderneta da Criança – Passaporte da Cidadania, 6ª ed., 2024 (marcos do desenvolvimento).", u: "https://www.gov.br/saude/caderneta-digital-da-crianca" }, { t: "Sociedade Brasileira de Pediatria. Caderneta de Saúde da Criança: instrumento e promoção do desenvolvimento, 2017.", u: "https://portaldeboaspraticas.iff.fiocruz.br/biblioteca/caderneta-de-saude-da-crianca-instrumento-e-promocao-do-desenvolvimento-como-avaliar-e-intervir/" }])}</section>
+    ${aviso()}</div>`;
+  $$("[data-m]").forEach(b => b.onclick = () => mostraMarcos(+b.dataset.m));
+  $("#bNasc").onclick = () => {
+    const n = parseData($("#nasc").value), h = hoje();
+    if (!n || n > h) { toast("Escolha uma data de nascimento válida."); return; }
+    let meses = (h.getFullYear() - n.getFullYear()) * 12 + (h.getMonth() - n.getMonth()) - (h.getDate() < n.getDate() ? 1 : 0);
+    if (meses > 120) { toast("Para crianças maiores, converse com a equipe na consulta."); return; }
+    let i = -1; MARCOS.forEach((m, k) => { if (m.m <= meses) i = k; });
+    const txt = meses < 1 ? "Seu bebê tem menos de 1 mês. Veja o que observar até ele completar 1 mês." : meses >= 60 ? `A criança tem ${Math.floor(meses / 12)} anos. A Caderneta traz outros marcos a partir dos 5 anos: converse com a equipe. Abaixo, os marcos de 4 anos e meio.` : `Idade: ${meses >= 24 ? Math.floor(meses / 12) + " ano" + (meses >= 24 ? "s" : "") + (meses % 12 ? " e " + (meses % 12) + " " + (meses % 12 > 1 ? "meses" : "mês") : "") : meses + " " + (meses > 1 ? "meses" : "mês")}.`;
+    mostraMarcos(Math.max(i, 0), txt);
+  };
+  mostraMarcos(5);
+}
+function mostraMarcos(i, nota) {
+  const ICON = { "Social": "i-equipe", "Mãos": "i-maos", "Ouvir e falar": "i-fala", "Movimento": "i-passos", "Postura": "i-bebe" };
+  const m = MARCOS[i], prox = MARCOS[i + 1], est = ESTIMULOS.find(e => m.m <= e.ate);
+  $$("[data-m]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.m === i)));
+  $("#mRes").innerHTML = `${nota ? `<p class="tip">${esc(nota)}</p>` : ""}
+    <h2>Por volta de ${esc(m.rot)}, a maioria das crianças:</h2>
+    <div class="mcards">${m.it.map(x => `<label class="mcard"><span class="bub" aria-hidden="true">${ic(ICON[x[0]] || "i-ok")}</span><span style="flex:1"><small>${esc(x[0])}</small>${esc(x[1])}</span><input type="checkbox" class="no-print" style="width:28px;height:28px;accent-color:var(--c)" aria-label="Já faz: ${esc(x[1])}"></label>`).join("")}</div>
+    <p class="muted no-print" style="margin-top:8px">Marque o que a criança já faz. Nada é salvo.</p>
+    <div class="two" style="margin-top:14px">
+      <div class="sec"><h2>Brincadeiras que estimulam</h2><ul class="ticks">${est.it.map(x => `<li>${ic("i-ok")}<span>${esc(x)}</span></li>`).join("")}</ul></div>
+      ${prox ? `<div class="sec"><h2>O que vem por aí (${esc(prox.rot)})</h2><ul class="ticks">${prox.it.map(x => `<li>${ic("i-seta")}<span>${esc(x[1])}</span></li>`).join("")}</ul></div>` : ""}
+    </div>`;
+}
+
+/* organizador de remédios */
+const CORES = [["#0b57a4", "Azul"], ["#c2334d", "Vermelho"], ["#1b7343", "Verde"], ["#d9692b", "Laranja"], ["#8a3fb5", "Roxo"], ["#b07b00", "Amarelo"]];
+const QUANDO = ["", "Em jejum", "Antes da refeição", "Junto com a refeição", "Depois da refeição", "Antes de dormir"];
+let lembrarMeds = store.get("medsLembrar", true);
+let MEDS = lembrarMeds ? store.get("meds", []) : [];
+const salvaMeds = () => { if (lembrarMeds) store.set("meds", MEDS); };
+function pgRemedios() {
+  const cor = "#5b4bc4";
+  main.innerHTML = `<div class="wrap">${crumb("Organizador de remédios")}</div>${cabecalho("Organizador de remédios", "Monte seu quadro de horários copiando as informações da receita. Marque cada dose tomada e imprima a tabela da semana.", "i-remedio", cor)}
+  <div class="wrap" style="--c:${cor}">
+    <div class="note" style="margin-top:20px">${ic("i-alerta")}<p style="margin:0">Este organizador <b>só ajuda a lembrar</b>. Copie as informações exatamente como estão na receita. Ele não calcula doses e não substitui a orientação da equipe ou da farmácia. Para ser avisado na hora, programe também o alarme do celular.</p></div>
+    <div class="two" style="margin-top:18px">
+      <div><h2>Meu dia – ${hoje().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}</h2><div id="mDia"></div>
+        <h2 style="margin-top:24px">Meus remédios</h2><ul class="meds" id="mLista"></ul></div>
+      <form class="box no-read" id="fMed" novalidate>
+        <h2 id="fMedT">Adicionar remédio</h2>
+        <div class="field"><label for="mNome">Nome do remédio (como está na receita)</label><input type="text" id="mNome" maxlength="60" autocomplete="off"></div>
+        <div class="field"><label for="mComo">Quanto tomar (igual à receita)</label><input type="text" id="mComo" maxlength="60" placeholder="Ex.: 1 comprimido" autocomplete="off"></div>
+        <div class="field"><span class="lbl">Horários</span><div class="times" id="mHoras"></div><button class="btn soft sm" type="button" id="mMaisHora" style="justify-self:start">${ic("i-mais")}Outro horário</button></div>
+        <div class="field"><label for="mQuando">Como tomar</label><select id="mQuando">${QUANDO.map(q => `<option value="${esc(q)}">${q || "Não informado na receita"}</option>`).join("")}</select></div>
+        <div class="field"><label for="mObs">Observação (opcional)</label><input type="text" id="mObs" maxlength="80" placeholder="Ex.: tomar com água" autocomplete="off"></div>
+        <fieldset><legend>Cor para identificar</legend><div class="swatches">${CORES.map((c, i) => `<label><input type="radio" name="mCor" value="${c[0]}" ${i === 0 ? "checked" : ""} aria-label="${c[1]}"><span style="background:${c[0]}"></span></label>`).join("")}</div></fieldset>
+        <p id="mErro" class="fb no" hidden></p>
+        <div class="row"><button class="btn" type="submit" id="mSalvar">Salvar remédio</button><button class="btn soft" type="button" id="mCancela" hidden>Cancelar edição</button></div>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin-top:16px"><input type="checkbox" id="mLembrar" style="width:26px;height:26px;flex:none" ${lembrarMeds ? "checked" : ""}><span>Guardar a lista <b>só neste aparelho</b> para a próxima visita. Nada é enviado pela internet. Desmarque se o celular é usado por outras pessoas.</span></label>
+      </form>
+    </div>
+    <section class="band" id="mSemana" style="padding-bottom:0"></section>
+    ${aviso()}</div>`;
+  let editando = null;
+  const horas = $("#mHoras");
+  const addHora = v => { const d = document.createElement("div"); d.className = "row"; d.innerHTML = `<input type="time" value="${esc(v || "")}" aria-label="Horário"><button class="btn soft sm" type="button" aria-label="Remover horário">${ic("i-lixo")}</button>`; $("button", d).onclick = () => { if ($$("input", horas).length > 1) d.remove(); else $("input", d).value = ""; }; horas.appendChild(d); };
+  const limpaForm = () => { $("#fMed").reset(); $("#mLembrar").checked = lembrarMeds; horas.innerHTML = ""; addHora("08:00"); editando = null; $("#fMedT").textContent = "Adicionar remédio"; $("#mSalvar").textContent = "Salvar remédio"; $("#mCancela").hidden = true; $("#mErro").hidden = true; };
+  $("#mMaisHora").onclick = () => addHora("");
+  $("#mCancela").onclick = limpaForm;
+  $("#mLembrar").onchange = e => { lembrarMeds = e.target.checked; store.set("medsLembrar", lembrarMeds); if (lembrarMeds) salvaMeds(); else { store.del("meds"); toast("A lista não será guardada neste aparelho."); } };
+  $("#fMed").addEventListener("submit", e => {
+    e.preventDefault();
+    const nome = $("#mNome").value.trim(), hs = $$("input", horas).map(i => i.value).filter(Boolean);
+    const erro = m => { $("#mErro").textContent = m; $("#mErro").hidden = false; };
+    if (!nome) return erro("Escreva o nome do remédio.");
+    if (!hs.length) return erro("Coloque pelo menos um horário.");
+    const med = { id: editando || String(Date.now()), nome, como: $("#mComo").value.trim(), horarios: [...new Set(hs)].sort(), quando: $("#mQuando").value, obs: $("#mObs").value.trim(), cor: ($("input[name=mCor]:checked") || {}).value || CORES[0][0] };
+    if (editando) MEDS = MEDS.map(m => m.id === editando ? med : m); else MEDS.push(med);
+    salvaMeds(); toast(editando ? "Remédio atualizado." : "Remédio salvo."); limpaForm(); desenhaMeds();
+  });
+  const desenhaMeds = () => {
+    const dk = "tomei:" + chaveDia(hoje()), tomei = store.get(dk, {});
+    const doses = []; MEDS.forEach(m => m.horarios.forEach(h => doses.push({ m, h })));
+    doses.sort((a, b) => a.h.localeCompare(b.h));
+    const PER = [["Madrugada", 0, 5], ["Manhã", 5, 12], ["Tarde", 12, 18], ["Noite", 18, 24]];
+    $("#mDia").innerHTML = doses.length ? PER.map(p => { const ds = doses.filter(d => { const hh = +d.h.slice(0, 2); return hh >= p[1] && hh < p[2]; }); return ds.length ? `<h3 class="per">${p[0]}</h3><ul class="day">${ds.map(d => { const k = d.m.id + "@" + d.h; return `<li class="dose ${tomei[k] ? "feito" : ""}" style="--pc:${esc(d.m.cor)}"><span class="hr">${esc(d.h)}</span> <span><b>${esc(d.m.nome)}</b> <small>${esc([d.m.como, d.m.quando, d.m.obs].filter(Boolean).join(" · "))}</small></span><label class="tomei no-print"><input type="checkbox" data-k="${esc(k)}" ${tomei[k] ? "checked" : ""}>Tomei</label></li>`; }).join("")}</ul>` : ""; }).join("")
+      : `<div class="result" style="--c:#5b4bc4"><p style="margin:0"><b>Nenhum remédio ainda.</b> Use o formulário para adicionar o primeiro, copiando da receita: nome, quanto tomar e horários.</p></div>`;
+    $$("[data-k]", $("#mDia")).forEach(c => c.onchange = () => { const t = store.get(dk, {}); t[c.dataset.k] = c.checked; store.set(dk, t); c.closest(".dose").classList.toggle("feito", c.checked); });
+    $("#mLista").innerHTML = MEDS.length ? MEDS.map(m => `<li style="border-left:8px solid ${esc(m.cor)}"><span><b>${esc(m.nome)}</b><br><small class="muted">${esc(m.horarios.join(", "))}${m.como ? " · " + esc(m.como) : ""}</small></span><span class="row no-print" style="flex:none"><button class="btn soft sm" type="button" data-ed="${esc(m.id)}" aria-label="Editar ${esc(m.nome)}">${ic("i-editar")}</button><button class="btn soft sm" type="button" data-rm="${esc(m.id)}" aria-label="Apagar ${esc(m.nome)}">${ic("i-lixo")}</button></span></li>`).join("") + `<li class="no-print" style="border:0;padding:4px 0;background:none"><button class="btn soft sm" type="button" id="mZera">${ic("i-lixo")}Apagar todos</button></li>`
+      : `<li class="muted" style="border:0;background:none;padding:0">A lista está vazia.</li>`;
+    $$("[data-rm]").forEach(b => b.onclick = async () => { const m = MEDS.find(x => x.id === b.dataset.rm); if (await confirmar("Apagar remédio?", `Tirar “${m.nome}” da lista?`, "Apagar")) { MEDS = MEDS.filter(x => x.id !== m.id); salvaMeds(); desenhaMeds(); } });
+    $$("[data-ed]").forEach(b => b.onclick = () => { const m = MEDS.find(x => x.id === b.dataset.ed); editando = m.id; $("#mNome").value = m.nome; $("#mComo").value = m.como; $("#mQuando").value = m.quando; $("#mObs").value = m.obs; horas.innerHTML = ""; m.horarios.forEach(addHora); $$("input[name=mCor]").forEach(r => { r.checked = r.value === m.cor; }); $("#fMedT").textContent = "Editar remédio"; $("#mSalvar").textContent = "Salvar alterações"; $("#mCancela").hidden = false; $("#fMed").scrollIntoView({ behavior: "smooth" }); $("#mNome").focus(); });
+    const z = $("#mZera"); if (z) z.onclick = async () => { if (await confirmar("Apagar todos os remédios?", "A lista e as marcações deste aparelho serão apagadas.", "Apagar tudo")) { MEDS = []; store.del("meds"); desenhaMeds(); } };
+    const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+    $("#mSemana").innerHTML = doses.length ? `<div class="secthead"><h2>Quadro da semana para imprimir</h2><button class="btn alt sm no-print" type="button" data-act="print">${ic("i-impressora")}Imprimir quadro</button></div>
+      <p class="muted">Cole na geladeira e faça um X em cada dose tomada.</p>
+      <div class="scroll"><table class="grade"><thead><tr><th>Horário</th><th>Remédio</th>${DIAS.map(d => `<th>${d}</th>`).join("")}</tr></thead><tbody>${doses.map(d => `<tr><td><b>${esc(d.h)}</b></td><td><b>${esc(d.m.nome)}</b><br><small>${esc([d.m.como, d.m.quando].filter(Boolean).join(" · "))}</small></td>${DIAS.map(() => `<td class="box2"></td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  };
+  limpaForm(); desenhaMeds();
+}
+
+/* checklists e quiz (todas) */
+function pgChecklists() {
+  main.innerHTML = `<div class="wrap">${crumb("Checklists de cuidados")}</div>${cabecalho("Checklists de cuidados", "Listas simples para marcar. Elas ficam guardadas só neste aparelho e podem ser impressas.", "i-check", "#1b7343")}
+  <div class="wrap"><div class="actions no-print"><button class="btn alt" type="button" data-act="print">${ic("i-impressora")}Imprimir checklists</button></div>
+  <div class="two">${TEMAS.filter(t => t.checklists).map(t => t.checklists.map(c => `<div><p class="muted" style="margin:0 0 6px;font-weight:700"><a href="#${t.id}" style="color:${t.cor}">${esc(t.nome)}</a></p>${checkHTML(c, t.cor)}</div>`).join("")).join("")}</div>${aviso()}</div>`;
+  ligaChecks(main);
+}
+function pgQuiz() {
+  main.innerHTML = `<div class="wrap">${crumb("Mitos e verdades")}</div>${cabecalho("Mitos e verdades", "Leia a frase e responda: é mito ou verdade? Depois de cada resposta, você vê a explicação.", "i-quiz", "#b07b00")}
+  <div class="wrap"><nav class="chips" style="margin-top:18px;flex-wrap:wrap;overflow:visible" aria-label="Escolha o tema">
+    <button class="chip" type="button" data-qt="todos" aria-pressed="true">Todos os temas</button>${TEMAS.map(t => `<button class="chip" type="button" data-qt="${t.id}" aria-pressed="false" style="--c:${t.cor}">${esc(t.nome)}</button>`).join("")}</nav>
+  <div class="quiz" id="quizGeral" style="max-width:760px"></div>${aviso()}</div>`;
+  const vai = id => {
+    $$("[data-qt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.qt === id)));
+    let itens, cor = "#b07b00";
+    if (id === "todos") { itens = TEMAS.flatMap(t => t.quiz.map(q => q)); for (let i = itens.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [itens[i], itens[j]] = [itens[j], itens[i]]; } itens = itens.slice(0, 10); }
+    else { itens = TEMA[id].quiz; cor = TEMA[id].cor; }
+    montaQuiz($("#quizGeral"), itens, cor);
+  };
+  $$("[data-qt]").forEach(b => b.onclick = () => vai(b.dataset.qt));
+  vai("todos");
+}
+
+/* materiais para imprimir */
+function pgMateriais() {
+  const extras = [["gestacao", "Calendário do pré-natal", "Calcule as datas e imprima o calendário da gestante", "i-calendario", "#c2408e"],
+    ["remedios", "Quadro semanal de remédios", "Monte o quadro e imprima para colar na geladeira", "i-remedio", "#5b4bc4"],
+    ["diario-pressao", "Tabela para anotar a pressão", "Folha em branco para medir em casa", "i-coracao", "#c2334d"],
+    ["diario-glicose", "Tabela para anotar a glicose", "Folha em branco para quem mede a glicose", "i-gota", "#5b4bc4"],
+    ["checklists", "Todos os checklists", "Pés, pressão, casa segura, mala da maternidade e mais", "i-check", "#1b7343"],
+    ["cartaz", "Cartaz com QR Code", "Para a recepção e a sala de espera da UBS", "i-qr", "#0b57a4"]];
+  main.innerHTML = `<div class="wrap">${crumb("Materiais para imprimir")}</div>${cabecalho("Materiais para imprimir", "Folhetos de cada tema, tabelas e checklists. Abra o material e toque em Imprimir (ou salve em PDF).", "i-impressora", "#0b57a4")}
+  <div class="wrap"><h2 style="margin-top:22px">Folhetos por tema</h2><div class="grid">${TEMAS.map(t => tile("folheto-" + t.id, "Folheto: " + t.nome, t.curto, t.icone, t.cor)).join("")}</div>
+  <h2 style="margin-top:26px">Tabelas, calendário e cartaz</h2><div class="grid">${extras.map(x => tile(x[0], x[1], x[2], x[3], x[4])).join("")}</div>${aviso()}</div>`;
+}
+function pgDiario(tipo) {
+  const p = tipo === "pressao";
+  const cols = p ? ["Data", "Hora", "1ª medida", "2ª medida", "Observação"] : ["Data", "Hora", "Glicose (mg/dL)", "Antes ou depois de comer?", "Observação"];
+  const cor = p ? "#c2334d" : "#5b4bc4";
+  main.innerHTML = `<div class="wrap" style="--c:${cor}">
+    <div class="actions no-print"><button class="btn" type="button" data-act="print">${ic("i-impressora")}Imprimir</button><a class="btn alt" href="#materiais">${ic("i-voltar")}Materiais</a></div>
+    <h1 style="color:${cor}">${p ? "Diário da pressão arterial" : "Diário da glicose"}</h1>
+    <p>Nome: ____________________________________________ &nbsp; Meta combinada com a equipe: ______________</p>
+    <ul class="dots" style="margin-bottom:14px">${p ? `<li>5 minutos sentado antes. Sem café, cigarro ou exercício nos 30 minutos anteriores.</li><li>Braço apoiado na altura do coração, pés no chão, sem conversar.</li><li>Faça 2 medidas com 1 minuto de intervalo. Siga os dias e horários que a equipe pedir.</li>` : `<li>Lave e seque as mãos antes de furar o dedo.</li><li>Anote também se teve hipoglicemia (abaixo de 70 mg/dL) e o que fez.</li><li>Meça nos horários que a equipe pediu.</li>`}</ul>
+    <div class="scroll"><table class="grade"><thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${Array.from({ length: 16 }, () => `<tr>${cols.map(() => `<td style="height:36px"></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="muted" style="margin-top:10px">Leve esta folha nas consultas. Não mude a dose dos remédios por conta própria. UBS Digital – ${esc(CONFIG.nomeUBS || "Cuidando da sua saúde")}.</p></div>`;
+}
+
+/* avaliação anônima */
+const BOCAS = ["M8 16.6c1.2-1.7 2.5-2.4 4-2.4s2.8.7 4 2.4", "M8.6 16c1-.8 2.1-1.1 3.4-1.1s2.4.3 3.4 1.1", "M8.6 15.4h6.8", "M8.6 14.4c1 .9 2.1 1.3 3.4 1.3s2.4-.4 3.4-1.3", "M8 13.8c1.2 1.9 2.5 2.7 4 2.7s2.8-.8 4-2.7"];
+const face = n => `<svg class="ico" style="width:32px;height:32px" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.6h.01M15 9.6h.01" stroke-width="2.6"/><path d="${BOCAS[n - 1]}"/></svg>`;
+const FACES = [["1", 1, "Muito ruim"], ["2", 2, "Ruim"], ["3", 3, "Regular"], ["4", 4, "Bom"], ["5", 5, "Muito bom"]];
+const COMPREENSAO = [
+  { id: "q1", q: "Uma pessoa está com dor forte no peito. O que fazer?", op: ["Esperar passar e marcar consulta na UBS", "Ligar 192 (SAMU)", "Tomar um chá e deitar"], c: 1 },
+  { id: "q2", q: "Onde guardar a insulina que ainda não foi aberta?", op: ["Na porta da geladeira", "No congelador", "Na geladeira, nas prateleiras de baixo ou na gaveta de verduras"], c: 2 },
+  { id: "q3", q: "A pressão alta sempre dá sintomas?", op: ["Sim, sempre dá dor de cabeça", "Não, muitas vezes não dá nenhum sintoma"], c: 1 }
+];
+const radios = (nome, ops, faces) => `<div class="seg ${faces ? "faces" : ""}">${ops.map(o => `<label><input type="radio" name="${nome}" value="${esc(o[0])}"><span>${faces ? face(o[1]) + esc(o[2]) : esc(o[1] || o[0])}</span></label>`).join("")}</div>`;
+function pgAvaliacao() {
+  const cor = "#8a3fb5";
+  main.innerHTML = `<div class="wrap">${crumb("Avalie o site")}</div>${cabecalho("Avalie o site", "Sua opinião ajuda a melhorar este material. É anônimo: não pedimos nome, telefone nem dados de saúde.", "i-estrela", cor)}
+  <div class="wrap" style="--c:${cor};max-width:820px">
+    <form class="box no-read" id="fAval" style="margin-top:20px" novalidate>
+      <fieldset><legend>1. Você é:</legend>${radios("perfil", [["Paciente"], ["Familiar ou acompanhante"], ["Profissional de saúde"], ["Prefiro não dizer"]])}</fieldset>
+      <fieldset><legend>2. Quais temas você leu? (pode marcar vários)</legend><div class="seg">${TEMAS.map(t => `<label><input type="checkbox" name="temas" value="${t.id}"><span>${esc(t.nome)}</span></label>`).join("")}</div></fieldset>
+      <fieldset><legend>3. As informações foram fáceis de entender?</legend>${radios("entendi", FACES, true)}</fieldset>
+      <fieldset><legend>4. Foi fácil usar o site no celular?</legend>${radios("celular", FACES, true)}</fieldset>
+      <fieldset><legend>5. Depois de usar o site, você sabe melhor quando procurar a UBS, a UPA ou o SAMU?</legend>${radios("lugar", [["Sim"], ["Em parte"], ["Não"]])}</fieldset>
+      <fieldset><legend>6. O site vai ajudar você a cuidar melhor da saúde?</legend>${radios("ajudou", [["Sim"], ["Em parte"], ["Não"]])}</fieldset>
+      <fieldset><legend>7. Que nota você dá para o site?</legend>${radios("nota", FACES, true)}</fieldset>
+      <fieldset><legend>8. Você indicaria o site para alguém?</legend>${radios("indica", [["Sim"], ["Talvez"], ["Não"]])}</fieldset>
+      <h2 style="margin-top:22px">Teste rápido (opcional)</h2><p class="muted">Três perguntas para saber se o conteúdo está claro.</p>
+      ${COMPREENSAO.map((c, i) => `<fieldset><legend>${9 + i}. ${esc(c.q)}</legend>${radios(c.id, c.op.map((o, k) => [String(k), o]))}</fieldset>`).join("")}
+      <div class="field"><label for="sug">12. Sugestões (opcional)</label><textarea id="sug" maxlength="500"></textarea><small>Por favor, não escreva nome, telefone, endereço ou informações sobre sua saúde.</small></div>
+      <button class="btn" type="submit">${ic("i-ok")}Enviar avaliação</button>
+    </form>
+    <div id="avalFim"></div>${aviso()}</div>`;
+  $("#fAval").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, v = n => (f.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+    const r = { data: chaveDia(hoje()).slice(0, 7), perfil: v("perfil"), temas: $$("input[name=temas]:checked", f).map(i => i.value).join(" "), entendi: v("entendi"), celular: v("celular"), lugar: v("lugar"), ajudou: v("ajudou"), nota: v("nota"), indica: v("indica"), sugestao: $("#sug").value.trim().slice(0, 500) };
+    COMPREENSAO.forEach(c => { const a = v(c.id); r[c.id] = a === "" ? "" : (+a === c.c ? "certo" : "errado"); });
+    if (!r.entendi && !r.nota && !r.lugar) { toast("Responda pelo menos as perguntas 3, 5 ou 7."); return; }
+    const todas = store.get("avaliacoes", []); todas.push(r); store.set("avaliacoes", todas);
+    const enviado = await enviaGoogle(r);
+    f.hidden = true;
+    $("#avalFim").innerHTML = `<div class="result" style="margin-top:20px"><p class="big" style="font-size:2rem">Obrigado pela sua avaliação!</p>
+      <p>${enviado ? "Sua resposta anônima foi enviada para a equipe." : "Sua resposta anônima foi registrada."}</p>
+      <h3>Respostas do teste rápido</h3><ul class="ticks">${COMPREENSAO.map(c => `<li>${ic(r[c.id] === "certo" ? "i-ok" : "i-info")}<span><b>${esc(c.q)}</b><br>${esc(c.op[c.c])}.</span></li>`).join("")}</ul>
+      <p style="margin-top:14px"><a class="btn" href="#inicio">Voltar ao início</a></p></div>`;
+    $("#avalFim").scrollIntoView({ behavior: "smooth" });
+  });
+}
+/* Envio opcional para um Formulário Google (configure CONFIG.formularioGoogle; veja README.md) */
+const CAMPOS_FORM = { PERFIL: "perfil", TEMAS: "temas", ENTENDI: "entendi", CELULAR: "celular", LUGAR: "lugar", AJUDOU: "ajudou", NOTA: "nota", INDICA: "indica", Q1: "q1", Q2: "q2", Q3: "q3", SUGESTAO: "sugestao" };
+function formGoogle() {
+  const link = CONFIG.formularioGoogle; if (!link) return null;
+  try {
+    const u = new URL(link), mapa = {};
+    u.searchParams.forEach((val, chave) => { if (/^entry\.\d+$/.test(chave) && CAMPOS_FORM[val.trim().toUpperCase()]) mapa[CAMPOS_FORM[val.trim().toUpperCase()]] = chave; });
+    if (!Object.keys(mapa).length) return null;
+    return { acao: u.origin + u.pathname.replace(/\/viewform.*$/, "/formResponse"), mapa };
+  } catch (e) { return null; }
+}
+async function enviaGoogle(r) {
+  const g = formGoogle(); if (!g) return false;
+  const corpo = new URLSearchParams();
+  Object.keys(g.mapa).forEach(k => corpo.append(g.mapa[k], r[k] || "-"));
+  try { await fetch(g.acao, { method: "POST", mode: "no-cors", body: corpo }); return true; } catch (e) { return false; }
+}
+
+/* área da equipe */
+function pgEquipe() {
+  const av = store.get("avaliacoes", []), g = formGoogle();
+  const pct = (campo, val) => { const tot = av.filter(a => a[campo] !== "").length; return tot ? Math.round(av.filter(a => a[campo] === val).length / tot * 100) : 0; };
+  const barras = (campo, ops) => `<div class="bars">${ops.map(o => { const p = pct(campo, o[0]); return `<div><span>${esc(o[1] || o[0])}</span><span><i style="width:${p}%"></i></span><span>${p}%</span></div>`; }).join("")}</div>`;
+  const media = campo => { const ns = av.map(a => +a[campo]).filter(n => n > 0); return ns.length ? (ns.reduce((s, n) => s + n, 0) / ns.length).toFixed(1).replace(".", ",") : "–"; };
+  const acerto = id => { const rs = av.filter(a => a[id]); return rs.length ? Math.round(rs.filter(a => a[id] === "certo").length / rs.length * 100) + "%" : "–"; };
+  const sugs = av.filter(a => a.sugestao).slice(-30).reverse();
+  main.innerHTML = `<div class="wrap">${crumb("Área da equipe")}</div>${cabecalho("Área da equipe da UBS", "Personalização, resultados da avaliação, cartaz com QR Code e manutenção do conteúdo.", "i-equipe", "#4a5868")}
+  <div class="wrap" style="--c:#0b57a4">
+    <div class="two" style="margin-top:20px">
+      <div class="box"><h2>1. Dados da unidade</h2><p>Para mostrar nome, endereço, horários e serviços de referência, edite o bloco <code>CONFIG</code> no início do arquivo <code>index.html</code> (veja o guia README.md). Situação atual:</p>${infoUBS()}</div>
+      <div class="box"><h2>2. Cartaz com QR Code</h2><p>Gere e imprima o cartaz para a recepção, os consultórios e a sala de espera.</p><a class="btn" href="#cartaz">${ic("i-qr")}Abrir o cartaz</a></div>
+    </div>
+    <section class="box" style="margin-top:16px"><h2>3. Resultados da avaliação</h2>
+      <p>Envio para Formulário Google: <b>${g ? "configurado (" + Object.keys(g.mapa).length + " campos)" : "não configurado"}</b>. ${g ? "As respostas de todos os celulares chegam na planilha do formulário." : "Sem o formulário, cada resposta fica só no aparelho onde foi feita (útil com um tablet na sala de espera). Veja no README.md como configurar o envio gratuito."}</p>
+      <p><b>Respostas registradas neste aparelho: ${av.length}</b></p>
+      ${av.length ? `<div class="two">
+        <div><h3>Notas médias (1 a 5)</h3><ul class="dots"><li>Fácil de entender: <b>${media("entendi")}</b></li><li>Fácil de usar no celular: <b>${media("celular")}</b></li><li>Nota geral: <b>${media("nota")}</b></li></ul>
+        <h3 style="margin-top:14px">Teste rápido (acertos)</h3><ul class="dots"><li>Dor no peito → 192: <b>${acerto("q1")}</b></li><li>Insulina fechada na geladeira: <b>${acerto("q2")}</b></li><li>Pressão alta pode não dar sintomas: <b>${acerto("q3")}</b></li></ul></div>
+        <div><h3>Sabe onde procurar atendimento?</h3>${barras("lugar", [["Sim"], ["Em parte"], ["Não"]])}<h3 style="margin-top:14px">Vai ajudar a cuidar da saúde?</h3>${barras("ajudou", [["Sim"], ["Em parte"], ["Não"]])}<h3 style="margin-top:14px">Indicaria?</h3>${barras("indica", [["Sim"], ["Talvez"], ["Não"]])}</div></div>
+        ${sugs.length ? `<h3 style="margin-top:16px">Sugestões recentes</h3><ul class="dots">${sugs.map(a => `<li>${esc(a.sugestao)}</li>`).join("")}</ul>` : ""}
+        <div class="row no-print" style="margin-top:16px"><button class="btn" type="button" id="eCopia">${ic("i-copiar")}Copiar planilha (CSV)</button><button class="btn alt" type="button" id="eBaixa">${ic("i-download")}Baixar CSV</button><button class="btn soft" type="button" id="eApaga">${ic("i-lixo")}Apagar respostas deste aparelho</button></div>` : `<p class="muted">Ainda não há respostas neste aparelho.</p>`}
+    </section>
+    <section class="box" style="margin-top:16px"><h2>4. Manutenção do conteúdo</h2><ul class="ticks">
+      <li>${ic("i-ok")}<span>Todo o texto está no bloco <code>TEMAS</code> do arquivo <code>index.html</code>, em português simples, organizado por tema. Para mudar uma frase, edite o texto entre aspas.</span></li>
+      <li>${ic("i-ok")}<span>Revise o conteúdo pelo menos uma vez por ano, principalmente vacinas (o calendário muda com frequência) e rastreamentos. Atualize o campo <code>revisao</code>.</span></li>
+      <li>${ic("i-ok")}<span>Cada tema tem suas referências oficiais. Ao mudar uma recomendação, atualize também a referência.</span></li>
+      <li>${ic("i-ok")}<span>Revisado em: <b>${esc(CONFIG.revisao)}</b>. ${esc(CONFIG.autoria)}.</span></li></ul></section>
+  </div>`;
+  if (av.length) {
+    const csv = () => { const cab = ["data", "perfil", "temas", "entendi", "celular", "lugar", "ajudou", "nota", "indica", "q1", "q2", "q3", "sugestao"]; return [cab.join(";"), ...av.map(a => cab.map(c => `"${String(a[c] || "").replace(/"/g, '""')}"`).join(";"))].join("\n"); };
+    $("#eCopia").onclick = () => copiar(csv());
+    $("#eBaixa").onclick = () => baixar("avaliacoes-ubs-digital.csv", csv());
+    $("#eApaga").onclick = async () => { if (await confirmar("Apagar respostas?", "As respostas guardadas neste aparelho serão apagadas. Copie ou baixe antes, se quiser guardar.", "Apagar")) { store.del("avaliacoes"); pgEquipe(); } };
+  }
+}
+
+/* cartaz com QR Code */
+function urlPublica() { if (CONFIG.siteURL) return CONFIG.siteURL; if (noIframe && /^https?:/.test(location.protocol)) return location.href.split("#")[0]; return ""; }
+function carregaQR() {
+  return new Promise((ok, falha) => {
+    if (window.QRCode) return ok();
+    const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    s.onload = () => ok(); s.onerror = () => falha(); document.head.appendChild(s);
+  });
+}
+function pgCartaz() {
+  main.innerHTML = `<div class="wrap">${crumb("Cartaz com QR Code")}
+    <div class="box no-print" style="margin:16px 0"><div class="field"><label for="cUrl">Endereço público do site</label><input type="url" id="cUrl" placeholder="https://seu-usuario.github.io/ubs-digital/" value="${esc(urlPublica())}"><small>Use o link que você criou ao publicar o site (veja o guia). Para não digitar sempre, coloque-o em <code>CONFIG.siteURL</code>.</small></div>
+    <div class="row"><button class="btn" type="button" id="cGera">${ic("i-qr")}Gerar QR Code</button><button class="btn alt" type="button" data-act="print">${ic("i-impressora")}Imprimir cartaz</button></div></div>
+    <div class="poster"><svg style="width:72px;height:72px" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0b57a4"/><path d="M32 50s-16-9.6-16-22a9 9 0 0 1 16-5.6A9 9 0 0 1 48 28c0 12.4-16 22-16 22z" fill="#fff"/><path d="M29 26h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#e4572e"/></svg>
+      <h1>UBS Digital<br><span style="font-size:.6em">Cuidando da sua saúde</span></h1>
+      <p style="font-size:1.25rem"><b>Aponte a câmera do celular</b> para o código e acesse informações sobre diabetes, pressão alta, gestação, bebês, crianças, saúde da mulher, saúde mental e onde buscar atendimento.</p>
+      <div id="qr" aria-label="QR Code do site"></div><p id="cTxt" style="font-weight:700;overflow-wrap:anywhere"></p>
+      <p>Gratuito · Sem cadastro · Pode ouvir em voz alta</p>
+      <p style="font-size:1.15rem;color:#b42318"><b>Emergência: ligue 192</b></p>
+      ${CONFIG.nomeUBS ? `<p><b>${esc(CONFIG.nomeUBS)}</b></p>` : ""}</div></div>`;
+  const gera = async () => {
+    const u = $("#cUrl").value.trim(), box = $("#qr");
+    if (!/^https?:\/\/\S+\.\S+/.test(u)) { box.innerHTML = `<p class="muted">Digite o endereço público do site (começando com https://) e toque em Gerar QR Code.</p>`; $("#cTxt").textContent = ""; return; }
+    try { await carregaQR(); box.innerHTML = ""; new window.QRCode(box, { text: u, width: 260, height: 260, colorDark: "#000000", colorLight: "#ffffff", correctLevel: window.QRCode.CorrectLevel.M }); box.removeAttribute("title"); $("#cTxt").textContent = u.replace(/^https?:\/\//, ""); }
+    catch (e) { box.innerHTML = `<p class="muted">Não foi possível carregar o gerador de QR Code (sem internet?). Use um gerador gratuito, como o do próprio navegador Chrome (Compartilhar › QR Code), com o endereço acima.</p>`; }
+  };
+  $("#cGera").onclick = gera; gera();
+}
+
+/* sobre */
+function pgSobre() {
+  const refs = []; const vistos = {};
+  TEMAS.forEach(t => t.refs.forEach(r => { if (!vistos[r.u]) { vistos[r.u] = 1; refs.push(r); } }));
+  main.innerHTML = `<div class="wrap">${crumb("Sobre o projeto")}</div>${cabecalho("Sobre o projeto", "Uma ferramenta gratuita de educação em saúde para a população atendida pela UBS.", "i-livro", "#0b57a4")}
+  <div class="wrap" style="--c:#0b57a4"><div class="two" style="margin-top:20px">
+    <div class="sec"><h2>O que é</h2><p>O UBS Digital reúne orientações simples e confiáveis sobre os cuidados mais comuns da Atenção Primária. Foi criado como ${esc(CONFIG.autoria.charAt(0).toLowerCase() + CONFIG.autoria.slice(1))} e pode continuar sendo usado e atualizado pela equipe da unidade.</p>
+      <p>As informações seguem recomendações do Ministério da Saúde, do INCA, da Sociedade Brasileira de Pediatria, da Sociedade Brasileira de Cardiologia e da Sociedade Brasileira de Diabetes. Conteúdo revisado em ${esc(CONFIG.revisao)}.</p></div>
+    <div class="sec"><h2>Importante</h2><ul class="ticks"><li>${ic("i-ok")}<span>O conteúdo é educativo e não substitui a consulta.</span></li><li>${ic("i-ok")}<span>Não fazemos diagnóstico, não prescrevemos e não indicamos tratamento individual.</span></li><li>${ic("i-ok")}<span>Não pedimos cadastro e não coletamos dados pessoais. O que você anota fica só no seu aparelho.</span></li><li>${ic("i-ok")}<span>Em emergência, ligue 192.</span></li></ul></div>
+    <div class="sec"><h2>Como usar</h2><ul class="ticks"><li>${ic("i-som")}<span>Toque em <b>Ouvir</b> para escutar a página em voz alta.</span></li><li>${ic("i-ok")}<span>Toque em <b>Letra</b> para aumentar o texto e em <b>Contraste</b> para cores mais fortes.</span></li><li>${ic("i-impressora")}<span>Cada tema tem uma <b>versão para imprimir</b>.</span></li></ul></div>
+  </div>
+  <section class="band" style="padding-bottom:0"><h2>Referências</h2>${listaRefs(refs.concat([{ t: "Ministério da Saúde. Caderneta da Criança – Passaporte da Cidadania (marcos do desenvolvimento).", u: "https://www.gov.br/saude/caderneta-digital-da-crianca" }, { t: "Fonte Atkinson Hyperlegible (Braille Institute), criada para leitura com baixa visão.", u: "https://fonts.google.com/specimen/Atkinson+Hyperlegible" }]))}</section>
+  ${aviso()}</div>`;
+}
+
+/* ===================== roteador ===================== */
+const rotaLimpa = [];
+const PAGINAS = { inicio: [pgInicio, "Início"], gestacao: [pgGestacao, "Calculadora da gestação"], marcos: [pgMarcos, "Marcos do desenvolvimento"], remedios: [pgRemedios, "Organizador de remédios"], checklists: [pgChecklists, "Checklists"], quiz: [pgQuiz, "Mitos e verdades"], materiais: [pgMateriais, "Materiais para imprimir"], avaliacao: [pgAvaliacao, "Avalie o site"], equipe: [pgEquipe, "Área da equipe"], cartaz: [pgCartaz, "Cartaz com QR Code"], sobre: [pgSobre, "Sobre o projeto"], "diario-pressao": [() => pgDiario("pressao"), "Diário da pressão"], "diario-glicose": [() => pgDiario("glicose"), "Diário da glicose"] };
+function rota() {
+  pararLeitura(); while (rotaLimpa.length) rotaLimpa.pop()();
+  const h = decodeURIComponent(location.hash.slice(1)) || "inicio";
+  let titulo;
+  if (PAGINAS[h]) { PAGINAS[h][0](); titulo = PAGINAS[h][1]; }
+  else if (TEMA[h]) { pgTema(TEMA[h]); titulo = TEMA[h].nome; }
+  else if (h.indexOf("folheto-") === 0 && TEMA[h.slice(8)]) { pgFolheto(TEMA[h.slice(8)]); titulo = "Folheto: " + TEMA[h.slice(8)].nome; }
+  else { pgInicio(); titulo = "Início"; }
+  document.title = (titulo === "Início" ? "UBS Digital – Cuidando da sua saúde" : titulo + " – UBS Digital");
+  const alvo = rolarPara && document.getElementById(rolarPara); rolarPara = null;
+  if (alvo) { setTimeout(() => alvo.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+  else { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+}
+window.addEventListener("hashchange", rota);
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-act],[data-jump]"); if (!a) return;
+  if (a.dataset.jump) { const el = document.getElementById(a.dataset.jump); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
+  const act = a.dataset.act;
+  if (act === "ouvir") falar(textoDe(main));
+  else if (act === "ouvir-sec") { const s = a.closest(".sec"); if (s) falar(textoDe(s)); }
+  else if (act === "print") imprimir();
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const destino = a.getAttribute("href").slice(1);
+  if (destino === (location.hash.slice(1) || "inicio") && rolarPara) { e.preventDefault(); rota(); }
+});
+window.addEventListener("beforeprint", () => { $$("details").forEach(d => { d.open = true; }); });
+if (!synth) $("#bOuvir").hidden = true;
+rota();
+}
+</script>
+</body>
+</html>
